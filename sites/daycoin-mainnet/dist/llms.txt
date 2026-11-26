@@ -1,0 +1,24 @@
+# DayCoin · One Coin One Day
+
+> DayCoin is a public monetary experiment in continuous issuance and fairer access. DC1 uses ETH-backed address eligibility on Ethereum; DC2 uses established GitHub accounts for initial eligibility on Arbitrum One. Neither verifies unique natural persons or promises investment returns.
+
+The current homepage is DC2. The v0.3 whitepaper (October 2026) and manifesto are historical research documents primarily about DC1; their DC2 proposals are not the current deployed DC2 rules.
+
+## Current protocol
+- [DC2 homepage](https://daycoin.io99.xyz/dc2/): Current eligibility, registration, wallet access, contract and public statistics (Chinese).
+- [DC1 homepage](https://daycoin.io99.xyz/dc1/): Ethereum Mainnet deposit, claim and withdrawal (English).
+- [DC1 中文](https://daycoin.io99.xyz/zh/): Chinese DC1 interface.
+- [Complete project text](https://daycoin.io99.xyz/llms-full.txt): Current DC2/DC1 overview and full original bilingual whitepaper and manifesto.
+- [Source repository](https://github.com/picasso250/daycoin): Public code and research documents.
+
+## Whitepaper and manifesto
+- [Whitepaper v0.3 (English)](https://daycoin.io99.xyz/whitepaper): DC1 rules, evidence, hypotheses and limitations.
+- [白皮书 v0.3（中文）](https://daycoin.io99.xyz/zh/whitepaper): Original Chinese edition.
+- [Manifesto (English)](https://daycoin.io99.xyz/manifesto): Project principles and goals.
+- [宣言（中文）](https://daycoin.io99.xyz/zh/manifesto): Original Chinese edition.
+
+## Optional
+- [DC2 contract on Arbiscan](https://arbiscan.io/address/0xD891dc80535e885E5893B8139902F90F6aBA086b#code): Deployed Arbitrum One contract.
+- [DC1 contract on Etherscan](https://etherscan.io/address/0x5473aac7ed5c5b14c4E7e2c8a8844f8e3FC92715#code): Deployed Ethereum contract.
+- [Whitepaper PDF (English)](https://daycoin.io99.xyz/whitepaper.pdf): Printable edition.
+- [白皮书 PDF（中文）](https://daycoin.io99.xyz/zh/whitepaper.pdf): Printable Chinese edition.

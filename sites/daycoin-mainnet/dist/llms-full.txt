@@ -1,0 +1,1208 @@
+# Current protocol overview / 当前协议概览
+
+Source: https://daycoin.io99.xyz/dc2/ and https://daycoin.io99.xyz/dc1/. This overview reflects the current public website; the original documents below retain their publication dates and historical wording.
+
+## DC2 — Arbitrum One (chain ID 42161)
+- Contract: 0xD891dc80535e885E5893B8139902F90F6aBA086b
+- Initial GitHub eligibility requires all four: account age at least 7 years; at least 10 stars in total across owned non-fork repositories; at least 10 merged PRs to third-party repositories; at least 10 followers.
+- GitHub public records are imperfect: independent stars are not verified, observed repository/PR data may be incomplete, and an account is not a unique natural person.
+- Qualified users register their wallet, pay their own Arbitrum One gas, and permanently publicly associate their GitHub ID and wallet. The association cannot be deleted or migrated.
+- Once registered, eligibility is permanent; no periodic re-verification or administrator revocation of registered eligibility. Each registered identity accrues 1 DC2 per 86,400 seconds; Claim mints accrued rewards. Registered wallets can view balances and claim without GitHub OAuth.
+- Public statistics distinguish registered identities, daily accrual, minted totalSupply, and accrued but unclaimed rewards. Accrual is not circulating supply. See the live page for current values.
+- This is an eligibility research experiment, not a promise of airdrops, trading, investment returns or conversion of DC1.
+
+## DC2 中文
+- Arbitrum One（Chain ID 42161），合约 0xD891dc80535e885E5893B8139902F90F6aBA086b。
+- 首次登记四项同时满足：GitHub 账户满 7 年、自有非 Fork 仓库累计至少 10 Star、第三方仓库至少 10 个已合并 PR、至少 10 Followers。
+- GitHub 公开数据可能不完整，Star 独立性未核实，账户不等于唯一自然人。
+- 通过后自行连接钱包登记并支付 Gas。GitHub ID 与钱包永久公开关联，不可删除或迁移。登记后资格永久有效，无需周期复验或管理员批准续期，每 86400 秒累计 1 DC2，通过 Claim 铸造；已登记钱包无需 GitHub 登录即可领取。
+- 统计区分已登记身份、每日累计速度、已铸造供应量与未领取累计额。实时数据以链上为准，不承诺空投、交易、投资回报或 DC1 兑换。
+
+## DC1 — Ethereum Mainnet (chain ID 1)
+- Contract: 0x5473aac7ed5c5b14c4E7e2c8a8844f8e3FC92715
+- Eligible ETH-backed addresses accrue one DC1 per 86,400 eligible seconds; initial threshold 0.1 ETH, rising by 0.1 ETH every 1,000 days. Address eligibility is not personhood.
+- Every Deposit resets accrual and forfeits unclaimed rewards; Withdraw returns recorded ETH principal but forfeits unclaimed rewards. Claim first. A contract wallet unable to receive ETH can fail to withdraw.
+- No owner, proxy upgrade, admin mint or admin pause. Not independently security-audited or guaranteed to have value.
+- Standard bridged DC1 on Arbitrum One: 0xDa7f5A3e68145Ad5125216d40D58729bEF5275f7; not an independent issuer. DC1 and DC2 are distinct assets.
+
+## DC1 中文
+- Ethereum Mainnet（Chain ID 1），合约 0x5473aac7ed5c5b14c4E7e2c8a8844f8e3FC92715。
+- 每个符合 ETH 存入门槛的地址每 86400 个合格秒累计 1 DC1。初始门槛 0.1 ETH，每 1000 天增加 0.1 ETH。地址不等于自然人。
+- 每次 Deposit 重置累计并放弃未领取奖励；Withdraw 退回记录中的 ETH 本金，但放弃未领取奖励。请先 Claim。不能接收 ETH 的合约钱包可能无法提款。
+- 无 owner、代理升级、管理员铸币或暂停。未经过独立安全审计，不保证价值。
+- Arbitrum One 桥接 DC1：0xDa7f5A3e68145Ad5125216d40D58729bEF5275f7，不是独立发行方。DC1 和 DC2 是不同资产。
+
+# Original public documents / 公开原文
+
+The following complete Markdown documents are reproduced from the same sources used to build the public website. Their dated statements are retained unchanged; use the current overview above and deployed contracts for current protocol status. Relative source links refer to the public repository.
+
+
+---
+
+# Whitepaper v0.3 — English
+
+Source: https://daycoin.io99.xyz/whitepaper
+
+# DayCoin Whitepaper v0.3
+
+**DayCoin · One Coin One Day**
+
+*A monetary experiment in continuous issuance, voluntary participation and fairer distribution*
+
+**20 October 2026 | Public research draft**
+
+> Freedom is the principle. Equality is the goal. Experimentation is the method.
+> **We reward work, but do not punish those who do not work.**
+
+**Scope:** This paper distinguishes values, deployed contract rules, independently verifiable on-chain facts, and economic hypotheses awaiting evidence. DC1 has been deployed and completed its first Mainnet Deposit → Claim → Withdraw cycle. It has not undergone an independent security audit, demonstrated one-person-one-share issuance, or established stable purchasing power. This paper is not investment advice or a promise of returns, redemption or safety.
+
+**Native issuance: Ethereum Mainnet (Chain ID 1); a standard bridged token is live on Arbitrum One (Chain ID 42161).** The DayCoin V1 (DC1) Mainnet contract is [`0x5473aac7ed5c5b14c4E7e2c8a8844f8e3FC92715`](https://etherscan.io/address/0x5473aac7ed5c5b14c4E7e2c8a8844f8e3FC92715). Sepolia test contracts and historical UBIC1 contracts are separate on-chain assets. Appendix A records the initial verification transactions, blocks and compilation evidence.
+
+## Abstract
+
+DayCoin asks: **Can we build an issuance mechanism that needs no continuing approval from a central institution, keeps the door open to newcomers, and moves toward equal standing for every person?** Our ideal is equal, continuous access to basic issuance for every natural person. Work, creation, investment and voluntary exchange can still provide additional income.
+
+The first generation, DC1, begins with rules that are simple and verifiable, but far from equal in human terms: **each eligible Ethereum address accrues 1 DC1 per 86400 eligible seconds**, with an initial deposit threshold of 0.1 ETH. An address is not a person. Those with capital can claim through multiple addresses, so DC1 cannot be described as universal basic income.
+
+We intend to test access for newcomers, concentration of issuance, actual demand and purchasing power, and whether fixed rules can endure without founder intervention. We do not assume prices must rise, or mistake open issuance, more addresses or a larger market capitalization for success in achieving fairness.
+
+### The ideal and the present reality
+
+| Question | Long-term ideal | DC1 today |
+| --- | --- | --- |
+| Who receives new coins? | Every natural person | Every Ethereum address meeting the ETH deposit threshold |
+| Daily share | 1 coin per person | Accrual by the second, equivalent to 1 coin per eligible address per day |
+| Identity | Privacy-respecting, reliable resistance to multiple identities | No proof of personhood; one person may control many addresses |
+| Capital required | Basic issuance eligibility independent of wealth | Initially at least 0.1 ETH; rising by 0.1 ETH every 1000 days |
+| Actual issuance | Eligibility determined automatically, with continuous access to claims | Minted only through an active `claim()`; unclaimed rewards may be forfeited |
+| Operating network | Open competition and institutional evolution | Ethereum L1 solely issues DC1; a standard Arbitrum One bridged token does not mint independent new issuance |
+
+**Three distinctions:** Equal token quantities do not mean equal purchasing power. Equality among addresses is not equality among people. Depositing ETH for eligibility is not buying DC1 with ETH.
+
+## 1. Goals and the limits of our claims
+
+### 1.1 The personhood principle
+
+Our long-term ideal is equal basic issuance eligibility for every natural person, without requiring proof of wealth, labor, intelligence, ability to work or market demand. Work should be a right and a freedom, rather than an obligation imposed as a condition of basic subsistence.
+
+A society can allow markets to reward different contributions while also providing basic income independent of work. Let a person's total monetary income be
+
+\[
+Y_i(t)=b_i(t)+R_i(t),\qquad b_i(t)=b(t)\quad\text{(ideal personhood model)}
+\]
+
+Here \(R_i\) may come from work, innovation, investment, trade or other voluntary activities. DayCoin has no authority over anyone's total income. It only attempts to establish rules for one component of basic monetary issuance. **Equal basic issuance eligibility is neither equal accumulated wealth nor equal final income.**
+
+### 1.2 A purchasing-power aspiration
+
+One tangible long-term aspiration is that **1 DayCoin per person per day** could buy a local basic food basket equivalent to two steamed buns and two eggs. **RMB 3/day**, or roughly **US$0.4/day**, is a scenario benchmark only: not a quotation, fixed exchange rate, price promise or complete nutritional standard.
+
+Let \(C_{f,i}(t)\) be the cash cost of that basket in location \(i\), and \(P_i^{net}(t)\) the executable value of one DayCoin after slippage, fees and practical barriers to conversion. Define
+
+\[
+A_i(t)=\frac{P_i^{net}(t)}{C_{f,i}(t)}.
+\]
+
+\(A_i\ge1\) means one day's reward can buy that basket. It does not mean it can fund a complete livelihood, nutrition or healthcare. We do not seek an endlessly rising token price, but sufficient, realizable and relatively stable purchasing power.
+
+### 1.3 Freedom and limits on power
+
+Joining, leaving, holding, transferring and choosing competing protocols should be voluntary. A protocol should not create an identity authority with arbitrary powers of exclusion merely to improve the appearance of fairness. Public rules, verifiable code and competition between versions take precedence over permanent founder discretion.
+
+## 2. Four bases for distribution and their limits
+
+We distinguish capital, labor, time of entry and personhood as bases for distribution. Bitcoin's original PoW issuance is tied to computing power; proof-of-stake validator rewards relate to staked capital. DayCoin's ultimate goal is issuance based on personhood. Its first ETH deposit experiment still ties eligibility to capital. Earlier participants can accumulate coins earlier while bearing early risks, but equal quantities of new coins do not imply equal real purchasing power.
+
+Let \(x_i(t)\) be the new issuance actually received by natural person \(i\) during a period, and \(N\) the entire population under study. Jain's index is
+
+\[
+J(t)=\frac{(\sum_i x_i)^2}{N\sum_i x_i^2}.
+\]
+
+If everyone receives the same **positive share**, \(J=1\). If one person receives everything, \(J=1/N\). If nobody receives new coins, the denominator is zero and **\(J\) is undefined for that period**; this is not evidence of fairness. **The unit must be a natural person, not an address presented as a person.** Count non-claimants as zero and disclose coverage alongside the index to reveal exclusion.
+
+Four measures serve different purposes:
+
+1. **Coverage \(C\):** unique natural persons actually receiving a basic share / target population. Without identity data, only estimated ranges are possible.
+2. **Concentration \(J\):** fairness of new issuance by ultimate human beneficiary, supplemented by the largest-holder share, Gini coefficient and other measures.
+3. **Access cost \(K\):** capital committed, opportunity cost, transaction fees, technical barriers and risk of loss, especially for people with little wealth.
+4. **Purchasing power \(A\):** how much local basic food one reward can actually buy, and the number of people \(H\) able to realize it.
+
+Report **intergenerational measures** separately: compare cumulative claims, actual participation costs and net purchasing power over equal participation durations for cohorts entering in different years. A nominal 1 DayCoin in different years does not mean the same standard of living.
+
+## 3. DC1 rules and deployment boundaries
+
+The sole current production source is [`contracts/DayCoinV1.sol`](contracts/DayCoinV1.sol). The earlier `UBIC1V02.sol` and historical specification remain in Git revision [`b8d6fb3`](https://github.com/picasso250/daycoin/tree/b8d6fb3). They are outside the current default build directory and do not identify DC1 on-chain.
+
+DC1 is an ERC-20 Burnable token: Name `DayCoin V1`, Symbol `DC1`, 18 decimals. It has no Owner, discretionary administrator minting, pause, upgrade or rescue mechanism. ETH is principal recorded for each user in the contract, which `withdraw()` attempts to return. **It earns no interest and is not a reserve for redeeming DC1.**
+
+| Fixed parameter | DC1 rule |
+| --- | --- |
+| Network and Chain ID | Ethereum Mainnet, `1` |
+| Initial eligibility threshold | `0.1 ETH` |
+| Threshold adjustment | Increases by `0.1 ETH` every 1000 days from contract genesis |
+| Eligible issuance rate | `1 DC1` per address per 86400 seconds, calculated by the second |
+| Position | One principal balance and time cursor per address; depositing more does not increase that address's daily rate |
+| Actual minting | Only when the user actively calls `claim()` |
+| Contract authority | No Owner, proxy upgrade, administrator minting or pause |
+
+### 3.1 Operations and risks
+
+- **Deposit:** Deposit any positive amount of ETH. A further deposit adds to principal, resets the time cursor and irreversibly forfeits all previously unclaimed rewards. No new rewards accrue below the threshold.
+- **Eligibility threshold:** From contract genesis, \(k(t)=0.1\,\mathrm{ETH}\times(1+\lfloor t/1000\,\mathrm{days}\rfloor)\). It rises by 0.1 ETH every 1000 days. This is an eligibility requirement, not a purchase price paid to an issuer.
+- **Claim:** Rewards accrue at 1 coin per 86400 eligible seconds. Minting occurs only on an active claim; fractional claims are allowed. Losing current eligibility does not prevent claiming rewards accrued while eligible, but no new rewards accrue during ineligibility. Each calculation rounds down; tiny remainders do not carry forward.
+- **Withdraw:** Attempt to recover all ETH principal at any time. Partial withdrawals are not supported. Withdraw does not automatically claim rewards: all unclaimed rewards are forfeited. Gas is paid separately. A contract account unable to receive native ETH may be unable to recover principal.
+- **Burn:** Holders may voluntarily destroy their tokens. There is no automatic burning of deceased holders' balances, compulsory price management or redemption peg.
+
+For example, an address depositing 0.1 ETH at genesis can accrue rewards for the first 1000 days. On day 1000 the threshold rises to 0.2 ETH; the position stops earning new rewards, but past rewards remain claimable. Topping up with Deposit before Claim forfeits those rewards. Claiming first preserves them. A larger principal does not increase one address's daily rate, but can maintain eligibility for longer. Multiple controlled addresses can claim in parallel.
+
+**Mainnet evidence as of 2026-10-17:** DC1 completed its first real-wallet Deposit, Claim and Withdraw cycle, reconciled against block events, ETH balances and ERC-20 minting. An independent third-party security audit has not been completed. One successful cycle does not establish safety for every wallet type, malicious call or long-term economic scenario. See section 3.3 and Appendix A.
+
+### 3.2 Minimal implementation and verifiability
+
+DayCoin begins with the simplest practical mechanism. The project's own Solidity source for the production [DayCoin V1 contract](contracts/DayCoinV1.sol) is **108 lines**, including comments and blank lines but excluding the terminal newline. **This excludes inherited OpenZeppelin implementations.**
+
+The custom position has only two fields: `principal` (withdrawable ETH principal) and `cursor` (the reward time cursor). Issuance centers on `deposit()`, `claim()` and `withdraw()`. OpenZeppelin components provide standard ERC-20 transfers and voluntary burning.
+
+| Engineering characteristic | DC1 implementation |
+| --- | --- |
+| Project-owned Solidity source | 108 lines, including comments and blank lines |
+| Custom position fields per address | 2: `principal`, `cursor` |
+| Main user fund operations | 3: `deposit()`, `claim()`, `withdraw()` |
+| Owner or administrator privileges | None |
+| Proxy upgrades or arbitrary administrator minting | None |
+| Administrator pause or rescue | None |
+| Standard token and security dependencies | OpenZeppelin ERC20, ERC20Burnable, ReentrancyGuard, SafeCast |
+
+Fewer features, state variables, complex branches and administrator powers can reduce the burden of understanding and testing, making independent review easier. But **there is no reliable simple ratio between lines of code and vulnerabilities**. One critical line can cause severe losses; a short source file may inherit much more dependency code. Immutability also makes flaws in the original contract difficult to fix.
+
+Minimalism imposes explicit costs: top-ups forfeit unclaimed rewards, withdrawals cannot be partial, and contract wallets unable to receive native ETH may be unable to recover principal. The interface and specification must disclose these prominently. Public source, unit tests and brevity cannot replace dependency review, deployed-bytecode verification, independent security audits and real-wallet end-to-end testing.
+
+DC1 changed only the historical v0.2 contract name, ERC-20 name/symbol and comments; it was recompiled, unit-tested and checked against deployed bytecode. **This is not an independent security audit, and DC1 is not the same on-chain asset as the old contract.**
+
+**Minimal Code. Minimal Authority. Maximum Verifiability.**
+
+### 3.3 Real Ethereum Mainnet verification
+
+Using an ordinary externally owned account, we began with an eligible 0.1 ETH position and executed three real Mainnet transactions. All times below are UTC.
+
+| Step | Block / time | On-chain result | Actual gas fee |
+| --- | --- | --- | ---: |
+| [Deposit](https://etherscan.io/tx/0x87b53a7cc289ff0de88e711252c82185d2bd992e44bda7ea946804e92b182b20) | `26211013` · 08:14:59 | `Deposited`: 0.1 ETH principal | 0.000015376944448944 ETH |
+| [Claim](https://etherscan.io/tx/0x4ec4d1c787977df07d51c4d74bd88d198a6dfce929e329bf8751948ff0b91701) | `26211304` · 09:13:23 | `Claimed` + `Transfer` from the zero address: 0.040555555555555555 DC1 minted | 0.000016112065725104 ETH |
+| [Withdraw](https://etherscan.io/tx/0xfb241e5b3b201b488909f75f93f8834d96679613611bbe1738936dab7a9ffadf) | `26211307` · 09:13:59 | `Withdrawn`: 0.1 ETH principal returned | 0.000007670007468144 ETH |
+
+The on-chain interval from Deposit to Claim was **3504 seconds**, matching the minted amount exactly:
+
+\[
+\left\lfloor\frac{3504\times10^{18}}{86400}\right\rfloor
+=40555555555555555\ \text{base units}
+=0.040555555555555555\ \mathrm{DC1}.
+\]
+
+Another 36 seconds elapsed between Claim and Withdraw. That unclaimed eligible time was forfeited on withdrawal. The contract held 0.1 ETH at block `26211306` and 0 ETH after withdrawal in block `26211307`. The account's position principal and `pending` became zero, while **the minted balance of 0.040555555555555555 DC1 remained**. Total fees were **0.000039159017642192 ETH**. Principal was fully returned; gas was not refunded.
+
+**What this proves:** These observations support deposit accounting, per-second minting, withdrawal and separation of rewards from principal for a standard externally owned account in this interval. Unit, simulated EVM and browser tests cover additional branches. This **is not a third-party security audit**, nor an empirical test of Mainnet day 1000, extreme congestion, all smart contract wallets or future prices. Compilation-to-bytecode checks establish reproducible deployment consistency, not independent source-code auditing.
+
+## 4. Supply and inflation: accrual is not minting
+
+Measure time in years. Let \(n_a(t)\in\{0,1\}\) indicate address \(a\)'s eligibility for new rewards at time \(t\), with maximum annual rate \(q=365\) coins, ignoring seconds, leap years and tiny rounding effects. Let \(B(t)\) be cumulative actual burns. Theoretical cumulative issuance entitlement is
+
+\[
+E(t)=\sum_a\int_0^t q n_a(u)\,du.
+\]
+
+**This is not on-chain ERC-20 supply.** DC1 rewards require an active Claim to be minted, and may be forfeited through a top-up or withdrawal. Let \(M(t)\) denote cumulative actual minting, \(F(t)\) definitively forfeited rewards and \(U(t)\) still-claimable unminted rewards. The idealized accounting relationship is
+
+\[
+E(t)=M(t)+F(t)+U(t)+\varepsilon(t),\quad S(t)=M(t)-B(t).
+\]
+
+\(\varepsilon\) represents small or unallocated differences from rounding and observation cutoffs. Never substitute \(E\) directly for total supply \(S\). More precisely,
+
+\[
+\dot S(t)=\dot M(t)-\dot B(t).
+\]
+
+Claims occur at discrete transaction times, so \(\dot M\) takes the form of jumps. The continuous approximation \(\dot S\approx365N-B'\) applies only when **all eligible rewards are promptly minted and none forfeited**.
+
+### 4.1 Economic effects of a rising threshold
+
+Let the ETH price be \(P_E(t)\). Capital committed for eligibility in dollars is \(K(t)=k(t)P_E(t)\). A user who does not top up may lose eligibility next epoch. Effective positions \(N(t)\) are therefore not simply all registered addresses and need not increase monotonically.
+
+Suppose a fixed \(N\) addresses remain eligible, all rewards are promptly minted, and nothing is burned. The first year produces about \(365N\) coins; the second adds the same number. Absolute annual issuance is unchanged, but its proportion of existing supply falls. With time in years and initial supply zero,
+
+\[
+S(t)=365Nt,\qquad g_S(t)=\frac{\dot S(t)}{S(t)}=\frac1t,\qquad t>0.
+\]
+
+This \(1/t\) is an **idealized continuous supply growth rate under full minting**, not the current annualized on-chain inflation rate or consumer price inflation.
+
+From a 2026 launch to 2050 is about 24 years. For constant participation, the annualized instantaneous growth rate is about \(1/24=4.17\%\), not 3%. If issuance starts at zero and \(N(t)\) increases monotonically, \(S(t)\le365N(t)t\), hence \(g_S(t)\ge1/t\). Claim delays and forfeitures further affect on-chain measurement. The date global population reaches 10 billion cannot simply be treated as the start of issuance.
+
+Separate population growth from coverage growth: \(N_{real}(t)=H_{pop}(t)a(t)\), where \(a(t)\) is actual participation coverage. Only once coverage stabilizes and one-person-one-share is solved might population growth approximate growth in issuance participants.
+
+## 5. Participation costs and capital-position equilibrium
+
+Let \(q\) be annual DayCoin potentially minted by one position, \(P\) the executable token price, \(K\) the dollar value of required ETH principal, \(r\) the annual opportunity-cost and risk-compensation rate, and \(G\) gas and maintenance expenses. Assuming year-round eligibility, full claims and the ability to sell at the quoted price, approximate annual net economic surplus is
+
+\[
+\Pi=qP-Kr-G,\qquad P^*=\frac{Kr+G}{q}.
+\]
+
+This gives **a participation break-even price conditional on selling the tokens, not a token price floor**. Principal remains exposed to ETH price changes, contract failure and availability risks. Eligibility for only \(\tau\) years, or extra Claim fees, requires adjusting output and costs. These are teaching scenarios, not current market quotes:
+
+| Scenario | Assumed ETH price | ETH threshold | Combined annual rate \(r\) | Annual cost \(G\) | DayCoin break-even price per position |
+|---|---:|---:|---:|---:|---:|
+| Low cost | $3,000 | 0.1 ETH | 3% | $3 | $0.0329 |
+| Baseline | $3,000 | 0.1 ETH | 5% | $5 | $0.0548 |
+| Higher cost | $3,000 | 0.2 ETH | 8% | $12 | $0.1644 |
+| Higher threshold | $3,000 | 0.4 ETH | 8% | $12 | $0.2959 |
+
+In the baseline, if \(P=\$0.40\), gross annual output is about \(365\times0.4=\$146/\text{year}\). Subtracting assumed costs of \(\$20\) gives a conditional net surplus of about **$126/year**. This is not a risk-free return. Inability to sell, unexpectedly high gas, ETH volatility or contract damage changes the outcome.
+
+### 5.1 Capital and multiple addresses
+
+If someone can commit \(W_i\) dollars of ETH, a simple upper bound on positions is
+
+\[
+ n_i\le\left\lfloor \frac{W_i}{K(t)}\right\rfloor,\quad x_i\approx365n_i\quad\text{(eligible and claimed all year)}.
+\]
+
+A larger deposit in one address does not increase its daily rate, but capital can be split across addresses. Two opposing consequences follow: continuous issuance can improve newcomers' access to new shares, while wealthier participants can hold more eligible positions at the same time. Address equality cannot establish human equality.
+
+Let effective demand for positions be \(N(P,K,r,G,\mathcal R)\), where \(\mathcal R\) includes risks, expectations, alternative returns and operational friction. Higher prices generally strengthen incentives to open positions, other things equal, but do not guarantee more positions: available ETH, gas, risks and contract rules can constrain participation.
+
+## 6. Price, positions and issuance: feedback and equilibrium
+
+If the market values DC1 more highly, more people may commit ETH, establish addresses and claim. Selling those new tokens may then push prices down. Issuance is therefore not a predetermined total-supply curve.
+
+DC1 participation changes both potential monetary demand and future issuance speed:
+
+\[
+P\uparrow\;\Rightarrow\; \Pi\uparrow\;\Rightarrow\;N_{address}\uparrow\;\Rightarrow\;\text{eligible reward generation rate}\uparrow.
+\]
+
+Selling rewards may create **conditional negative feedback**, but this is no automatic stabilization mechanism. Speculative buying, surging positions, delayed claims, ETH prices and threshold jumps can produce greater volatility.
+
+Let \(D(t)\) denote the aggregate dollar valuation of monetary demand from all participants willing to hold DayCoin at a given price. A simplified accounting representation of equilibrium is
+
+\[
+P(t)=\frac{D(t)}{S(t)},\qquad g_P=g_D-g_S.
+\]
+
+**Caution:** Here \(D\) approximately represents the total market value of holdings, itself dependent on \(P\) and actual holding behavior. Thus \(P=D/S\) is first an accounting identity, **not an independent price prediction**. Without a demand function, executable liquidity and expectations model, inserting an arbitrary future demand figure is circular reasoning.
+
+### 6.1 A falsifiable dynamic model
+
+A minimal dynamic feedback system is
+
+\[
+\begin{aligned}
+E'(t)&=365N(P(t),K(t),r,G,\mathcal R),\\
+S(t)&=M(t)-B(t),\\
+D(t)&=D_{use}(t)+D_{save}(t)+D_{spec}(t),\\
+P(t)&=\mathcal P\big(D(t),S(t),\text{market depth and expectations}\big).
+\end{aligned}
+\]
+
+\(E'\) is the rate of eligible reward generation; \(M\) is actual Claim minting. Transaction volume alone cannot distinguish use, saving and speculation. We need not assume in advance that prices must rise or fall.
+
+A simple elasticity thought experiment: if position elasticity to price is \(\eta=\partial\ln N/\partial\ln P\), an independent demand shock raising price by 10% implies an approximate \(10\eta\%\) change in eligible positions, other things equal. With \(\eta=0\), reward generation initially does not respond; with \(\eta=1\), it may rise about 10%; with \(\eta=3\), about 30%. **These are local responses, not forecasts.** Long-term prices also depend on actual minting and sales.
+
+### 6.2 Initial data to collect
+
+Report daily, weekly and monthly eligible addresses, ETH committed, threshold stages, theoretical cumulative rewards, actual Claim minting, rewards forfeited through deposits and withdrawals, burns, Claim gas, post-claim destinations, slippage and executable depth. Estimate \(\eta\) across time windows, separating fresh capital, existing users splitting positions and common wallet controllers. Price increases may themselves attract participants; correlation alone does not establish causation.
+
+Test at least three scenarios: no sustainable demand and weakening prices; adoption and supply growing together with uncertain prices; and real saving and transaction demand that may support price stability.
+
+## 7. Long-term models of time, population and productivity
+
+Even rapid output growth need not benefit DC1 holders. The purchasing-power hypothesis gains support only if holders can exchange tokens for more goods and services in real transactions.
+
+Study issuance age, population and productivity separately. A stable future global population is a scenario, not DayCoin's promise about a date. With a stable ideal personhood-based claimant population \(N\), no net burns and full actual minting, \(S\sim365Nt\) and relative issuance tends toward zero. Death should end future eligibility, not automatically confiscate existing inheritable tokens. Fair identity verification, privacy and mistaken termination remain unsolved.
+
+Let \(Y(t)\) be real output of the economy actually pricing in DayCoin, \(V(t)\) the corresponding monetary velocity and \(Q(t)\) the DayCoin goods-price index. Under the strong assumptions of the quantity model,
+
+\[
+S(t)V(t)=Q(t)Y(t),\qquad g_Q=g_S+g_V-g_Y.
+\]
+
+Falling goods prices, or rising purchasing power per DayCoin, require \(g_Y>g_S+g_V\). **World GDP growth cannot be inserted unconditionally into a model of a niche DayCoin economy.** We must identify circulating coins, the stability of monetary demand and the actual output traded.
+
+Output growth is not population growth. An abstract growth-accounting function is \(Y=AK^\alpha L^{1-\alpha}\), with total factor productivity \(A\) and approximate growth \(g_Y=g_A+\alpha g_K+(1-\alpha)g_L\). TFP includes technology, organization and other residuals not explained by measurable inputs; it is not simply AI progress. Productivity gains can reach holders only when the resulting goods and services are willingly traded, saved for and valued through DayCoin.
+
+The **time–productivity hypothesis** is conditional: once personhood coverage matures, relative issuance declines over time; if transaction and saving demand endure, productivity improvements may raise the purchasing power of each daily basic share despite ongoing issuance. This promises neither deflation in 2050, a fixed price nor future appreciation.
+
+## 8. Monetary value and actual acceptance
+
+Early BTC experience suggests that technical volunteers, experimental exchange and a few willing risk-takers can help an asset without compulsory redemption establish an initial market. Yet a positive price, widespread trade and basic-income functionality are very different achievements. The early BTC pizza purchase used an intermediary willing to accept BTC who bought and delivered the pizzas; the original merchant did not directly accept BTC. DayCoin's acceptance could likewise begin with small voluntary exchanges.
+
+Potential demand includes transactions, saving, belief in the rules and speculation. Voluntary founder buybacks or burns are not price guarantees. Whatever an exchange quotes, basic income must be tested against realizable goods value.
+
+For example, with 100 million eligible, genuinely distinct claimants each claiming one coin daily and \(P=\$0.4\), nominal new issuance would be **$40 million/day** or **$14.6 billion/year**. If half sold daily, the market would need to absorb about **$20 million/day** of new selling at that reference price, excluding older coins, direct spending, market-making and inventory across periods. Volume, market capitalization, asset reserves and executable depth are different measures.
+
+Test holding demand, actual payments, conversion depth, fees and severe sell-offs separately. More users or a rising token price is not enough to declare basic income successful.
+
+### 8.1 A monetary experiment that can run quietly
+
+A public monetary system should not depend on constant founder publicity, an enthusiastic community or an active trading market to keep existing.
+
+Early Bitcoin supporters could run nodes and verify rules voluntarily, even when few outsiders cared. DayCoin seeks another low-maintenance form of participation. Under Ethereum DC1, depositing sufficient ETH under public rules lets a participant accrue eligible rewards without daily work, promotion or founder approval. The underlying blockchain preserves state and history. **Holders must actively Claim for rewards to be minted**; the protocol does not schedule transactions itself.
+
+Time matters not only for cumulative issuance and relative growth, but for publicly verifiable institutional history. Years of following established rules can provide evidence for trust. **Time alone guarantees neither safety, adoption nor purchasing power.**
+
+A crucial DC1 property for quiet, long-term participation is that **falling below a rising deposit threshold stops future accrual without automatically erasing unclaimed rewards from past eligible time**. An address depositing 0.1 ETH at genesis stops gaining eligible seconds on day 1000, but can still Claim earlier rewards later if it retains the original position and has not performed a reward-clearing operation. Eligibility expiry is not a claim deadline.
+
+Order matters: **Claim before any further Deposit or Withdraw** to preserve rewards. Otherwise DC1 permanently forfeits them. Continuing new accrual requires meeting the new threshold; claims and top-ups each require gas. Later claiming assumes the original contract remains callable, the holder controls the account and no reward-clearing operation has occurred. It is not an unconditional asset guarantee.
+
+Early idealists may hold for years, act occasionally or leave when they no longer believe in the experiment. Participation carries no duty to promote it. The founder's intention to participate personally over the long term is not an enforceable commitment to remain forever, contribute funds, buy back tokens or support prices. More fundamentally, **the protocol should be designed to operate without the founder's presence**.
+
+**We allow it to run quietly, to remain misunderstood for a long time, and even to fail. The strongest long-term commitment is a set of rules anyone can verify independently after the founder falls silent.**
+
+## 9. Risks, attacks and failure conditions
+
+**Distribution and identity:** One person can control many addresses. Wealth and technical advantage may turn nominal address equality into severe human inequality. Human coverage cannot be inferred directly on-chain. Decentralized proof of personhood remains open; no compulsory central identity authority is assumed.
+
+**Contracts and accounts:** Immutability limits administrator power but makes bugs and design mistakes difficult to fix. Further Deposit clears all prior pending rewards; Withdraw does not Claim automatically; smart contract wallets unable to receive native ETH may be unable to recover principal. Gas spikes, wallet authorizations, lost keys, wrong networks and wrong addresses can cause real losses. Public code, automated tests, one real Mainnet cycle and bytecode verification **do not constitute an independent security audit**.
+
+**Economics and markets:** Monetary demand may be insufficient and prices may approach zero. Continuous issuance may increase selling pressure; speculation may cause extreme volatility. ETH prices and periodic eligibility increases can disrupt participation economics. Nobody guarantees that a reward can buy food.
+
+**Regulation and the real world:** Digital assets, trading, taxation and fundraising may be regulated differently across jurisdictions. Users must understand applicable rules. DayCoin is not a legal social-security commitment and cannot replace material supplies or public services.
+
+**Governance and coexistence:** A founder's departure, website closure or new version should not automatically invalidate deployed DC1. Versions are independent; matching names do not make tokens interchangeable, and no migration is compulsory. Even without a contract Owner, websites, wallets and the underlying chain retain operational and security dependencies. No administrator does not mean no other risks.
+
+At minimum, disclose these failure indicators: persistently stagnant coverage of distinct people, extreme concentration of new issuance, persistently inadequate executable food purchasing power, practically unavailable withdrawals, sustained lack of transaction and saving demand, or an irreparable serious security incident.
+
+## 10. Experimental design and disclosure
+
+**Observable facts:** on-chain ETH principal, eligibility stages, address activity, cumulative minting and burning, fees and actual DEX liquidity. Market data that does not exist must be marked “no data,” not zero as though a market had been observed.
+
+**Variables requiring estimation:** unique people, linked addresses, purposes of sales, off-chain liquidity, per-person holding demand and food actually purchasable.  
+**Values:** basic issuance eligibility should be as equal as possible; voluntary participation and exit take precedence over formal fairness imposed by centralized coercion.  
+**Hypotheses:** continuous issuance can coexist with monetary value; demand from participation growth can offset additional supply; eventual population saturation and productivity growth may improve purchasing power.
+
+**Validation spans different timescales.** First reconcile real transactions with contract rules, ETH returns and DC1 minting. Then track effective addresses, cumulative claims, participation costs and liquidity daily, weekly and monthly. Only over longer periods study retention, concentration and realizable purchasing power. Addresses do not directly reveal people. Without credible, lawful, privacy-respecting identity data, report “unknown” or methodologically bounded estimates.
+
+Prioritize definitions, code versions, chain IDs, parameter time ranges, sensitivity, uncertainty intervals and evidence against the hypothesis. Do not pass off addresses as people, marginal price quotes as convertible cash flow, or market-cap growth as new real social wealth.
+
+## 11. Version evolution and the long view
+
+**As of 20 October 2026, new DC1 issuance still occurs only through the Ethereum Mainnet native contract; a DC1 representation now exists on Arbitrum One through its standard bridge.** The L2 token is not an additional daily-claim contract and does not change L1's 0.1 ETH eligibility, accrual or claiming rules. It is not DC2. Sepolia DC1 remains a separate test asset.
+
+### 11.1 Mainnet and Arbitrum token mapping
+
+| Role | Network | Contract address |
+| --- | --- | --- |
+| Native DC1, sole existing issuer | Ethereum Mainnet (Chain ID 1) | [`0x5473aac7ed5c5b14c4E7e2c8a8844f8e3FC92715`](https://etherscan.io/address/0x5473aac7ed5c5b14c4E7e2c8a8844f8e3FC92715) |
+| Standard-bridged DC1 representation | Arbitrum One (Chain ID 42161) | [`0xDa7f5A3e68145Ad5125216d40D58729bEF5275f7`](https://arbiscan.io/address/0xDa7f5A3e68145Ad5125216d40D58729bEF5275f7) |
+
+A read-only Arbitrum RPC check on 20 October 2026 confirmed `name()` = DayCoin V1, `symbol()` = DC1, `decimals()` = 18, and `l1Address()` returning the Ethereum Mainnet contract above. At that moment, L2 `totalSupply()` was **1 DC1**, and `balanceOf()` for `0x5E81BF553E9Ab75872a47bAd30A0fd3589AD215E` was **1 DC1**. This is a time-specific snapshot, not a permanent supply figure or a guarantee that bridging will remain available.
+
+The standard bridge represents native assets on another chain; it does not create an independent right to mint more DC1. **Supply accounting must reconcile L1 bridge escrow and L2 representations rather than add them as independent issuances.** Low L2 fees make small gifts more practical. Returning to L1 requires the cross-chain withdrawal process, its delays and transaction fees.
+
+### 11.2 Small gifts, risks and trust boundaries
+
+A proposed experiment may send 0.1 DC1 each to 10 addresses from available L2 holdings, but **this proposal is not proof of completed transfers**. Actual eligibility, transfers and balances must be independently verifiable. Receiving already minted DC1 **requires no 0.1 ETH deposit** and no recipient signature or recipient-paid gas. A subsequent transfer requires Arbitrum ETH. No token price, liquidity or purchasing power is guaranteed. Public addresses may link recipients' social identities to their wallets.
+
+**Security boundary: no Owner in the L1 issuance contract does not mean the Arbitrum standard bridge, messaging system or L2 infrastructure has no administrators.** Bridging depends on bridge contracts and governance, L1/L2 finality, the sequencer, cross-chain message processing and availability. Risks include contract vulnerabilities, governance changes, withdrawal delays and wrong-network or wrong-address transfers. This paper does not promise a fully trustless bridge, instantaneous redemption or automatic cross-chain issuance.
+
+The protocol has no exclusive authority to exclude competitors. Within applicable licenses and blockchain rules, anyone may copy, modify, deploy and compete independently. **The project need not endorse, register or license a competing protocol; neither does that protocol automatically become existing DC1 or acquire its assets and supply.**
+
+DC1 does not automatically upgrade into DC2. Versions carry no compulsory migration, value guarantee or inherent legitimacy. DC1's scheduled ETH threshold increases are separate from new versions. Any future personhood-based mechanism must independently address privacy, resistance to multiple identities, free exit, non-exclusion and actual usability. An aspiration is not an existing capability.
+
+## Conclusion
+
+DayCoin is a public experiment open to refutation: **keep issuance rules beyond anyone's arbitrary control while leaving newcomers an ongoing opportunity to participate under explicit thresholds, and continue searching for mechanisms closer to one person, one share.** DC1 has not removed capital requirements; its threshold will increase.
+
+The initial research goal is not price appreciation. It is reproducibly verified deposits, withdrawals and issuance; transparent capital and participation costs; concentration of new issuance; and persistent inquiry into whether a token has realizable purchasing power. If evidence fails to support the ideal, disclose the failure instead of rewriting the story to hide it.
+
+**Join freely. Move toward fairness.**
+
+---
+
+## Appendix A: On-chain identity, code and initial evidence
+
+### A.1 Production contract and compilation record
+
+| Item | Verified value |
+| --- | --- |
+| Network | Ethereum Mainnet · Chain ID `1` |
+| Contract / ERC-20 Name / Symbol | `DayCoinV1` / `DayCoin V1` / `DC1` |
+| Contract address | [`0x5473aac7ed5c5b14c4E7e2c8a8844f8e3FC92715`](https://etherscan.io/address/0x5473aac7ed5c5b14c4E7e2c8a8844f8e3FC92715) |
+| [Deployment transaction](https://etherscan.io/tx/0x868a542a0953ecf40458b7750d3b4082a5e74e551a437d903c01ac9e549e9155) | `0x868a542a0953ecf40458b7750d3b4082a5e74e551a437d903c01ac9e549e9155` |
+| Deployment block | `26210644` |
+| Genesis time (UTC) | 2026-10-17 07:00:59 (on-chain `genesisTime`) |
+| Solidity | `0.8.37` · EVM Shanghai · optimizer runs=200 |
+| Creation Hash (Keccak-256) | `0xd3888c5525657300e00c91245fcc9fdfde4aebfced36a92639522499362532f6` |
+| Deployed Runtime Hash (Keccak-256) | `0xfdde03bc7708ba27ee8fae35e8c643e7bff09d1754dbdf173514417d33109c2c` |
+
+Source and tests: [`contracts/DayCoinV1.sol`](contracts/DayCoinV1.sol), [`scripts/compile.mjs`](scripts/compile.mjs), [`test/dc1.test.mjs`](test/dc1.test.mjs), [GitHub Actions](https://github.com/picasso250/daycoin/actions/runs/39015124421). Reproduce with `npm run build`, and with the original deployment journal and read-only RPC access run `npm run verify -- .env.mainnet artifacts/DayCoinV1.json`. Deployment is complete. **Do not broadcast another deployment for verification.**
+
+Solidity metadata depends on exact compilation inputs and line endings. The repository retains read-only historical compiler input to reproduce the original artifact. Runtime Hash includes constructor-set immutable values; compare against the correct Mainnet deployment rather than mechanically against template bytecode. Repository verification is a **deployment consistency check**, not a third-party audit or a conclusion that all assets are safe.
+
+### A.2 Mainnet Deposit / Claim / Withdraw
+
+Test address: `0x5E81BF553E9Ab75872a47bAd30A0fd3589AD215E`. See section 3.3 for transactions, amounts, blocks and gas. The read-only snapshot at block `26211314`, after the initial cycle, was:
+
+| Observation | Value |
+| --- | ---: |
+| Account ETH position principal | 0 ETH |
+| Account `pending` rewards | 0 DC1 |
+| Account DC1 balance | 0.040555555555555555 DC1 |
+| Contract ETH balance | 0 ETH |
+| ERC-20 `totalSupply` | 0.040555555555555555 DC1 |
+
+One successful cycle establishes neither human coverage, tradable market depth, token value nor long-term safety. Later transactions change live state. These are **snapshots at a specified block**, not permanent constants.
+
+### A.3 Sepolia and historical experiments
+
+- [Separate DC1 Sepolia test contract](https://sepolia.etherscan.io/address/0xBB322A88f2ED0EdFd3632825Cf44Bbb62B93Bd26), Chain ID `11155111`: no shared ERC-20 balances or supply with Ethereum Mainnet.
+- [Historical UBIC1 v0.2 source](https://github.com/picasso250/daycoin/blob/b8d6fb3/contracts/UBIC1V02.sol) and [historical v0.2 specification](https://github.com/picasso250/daycoin/blob/b8d6fb3/UBIC1-V0.2.md) do not identify the current DC1 deployment.
+- Historical UBIC1 v0.2 Sepolia test contract: `0x407892d5606b0FB91D77C62aC306566E01963674`, distinct from DC1 Sepolia.
+- [Current repository](https://github.com/picasso250/daycoin) and [manifesto](Manifesto.en.md). The old `ubi.io99.xyz` interface belongs to historical UBIC1, not DC1.
+
+## Appendix B: Terminology
+
+- **DayCoin:** the project brand and long-term protocol family; its tagline is *One Coin One Day*.
+- **DC1:** the first-generation protocol and token on Ethereum Mainnet, ERC-20 Name `DayCoin V1`, Symbol `DC1`. The identically named Sepolia contract is a separate test asset. Identity requires both network and contract address.
+- **UBIC1:** an existing historical experiment, including separate historical v0.1 and Sepolia v0.2 deployments. DayCoin / DC1 branding does not modify, revoke or automatically migrate them.
+- **Personhood-based issuance:** an ideal mechanism based on unique natural persons rather than numbers of addresses.
+- **Eligible address:** an address meeting the principal threshold at a particular contract and time, not necessarily a distinct person.
+- **Theoretical rewards:** potential claims accrued over eligible seconds; not necessarily claimed and possibly forfeited through user actions.
+- **Actual supply:** cumulative minted ERC-20 tokens minus burns, distinct from unclaimed rewards and potential future issuance.
+
+
+---
+
+# 白皮书 v0.3 — 中文
+
+Source: https://daycoin.io99.xyz/zh/whitepaper
+
+# DayCoin 白皮书 v0.3
+
+**DayCoin · One Coin One Day**
+
+*持续发行、自由参与与分配公平的货币实验*
+
+**2026 年 10 月 20 日｜公开研究草稿**
+
+> 自由是原则，平等是目标，实验是方法。
+> **我们奖励劳动，但不惩罚不劳动。**
+
+**阅读边界：** 本文将四类内容明确区分：价值原则、已部署的合约规则、可独立复核的链上事实、尚待检验的经济学假说。DC1 已部署并完成首轮主网 Deposit → Claim → Withdraw 闭环，但它尚未通过独立安全审计，也没有证明“一人一份”或稳定购买力。本文不构成投资建议、收益承诺、兑付承诺或安全保证。
+
+**原生发行网络：Ethereum Mainnet（Chain ID 1），Arbitrum One（Chain ID 42161）已有标准桥接代币。** DayCoin V1（DC1）主网合约：[`0x5473aac7ed5c5b14c4E7e2c8a8844f8e3FC92715`](https://etherscan.io/address/0x5473aac7ed5c5b14c4E7e2c8a8844f8e3FC92715)。Sepolia 测试合约与历史 UBIC1 合约是不同链上资产。首轮链上验证的交易、区块与编译核验信息见附录 A。
+
+## 摘要
+
+DayCoin 的问题是：**能否设计一种不需要中心机构持续批准、允许后来者不断获得新增货币的发行机制，并逐渐接近人格平等？** 理想状态是每个自然人拥有平等、持续的基础发行资格；劳动、创造、投资及自由交换仍可带来额外收入。
+
+第一代 DC1 采取的是远远不够平等、但规则简单且可以实际验证的起点：**每个达标的 Ethereum 地址每 86400 个合格秒累计 1 DC1**，门槛最初是存入 0.1 ETH。这里的“地址”不是“自然人”；有资本的人可以使用多个地址并行领取，因而 DC1 不能被称作全民基本收入。
+
+我们将以可观察的数据检验后来者准入、发行集中程度、真实使用需求与购买力，以及固定规则能否在没有创始人干预的情况下长期运作。我们不假设价格一定上涨，也不把自由发行、更多地址或更高市值直接当作公平成功。
+
+### 核心事实与理想的区别
+
+| 问题 | 长期理想 | DC1 当前真实状态 |
+| --- | --- | --- |
+| 谁能获得新币？ | 每个自然人 | 每个达到 ETH 存款门槛的 Ethereum 地址 |
+| 每日份额 | 每人 1 枚 | 每合格地址按秒累计，相当于每天 1 枚 |
+| 身份验证 | 尊重隐私、具有可靠反女巫机制 | 无自然人身份验证；一人可有多个地址 |
+| 参与资本门槛 | 不以财富决定基本发行资格 | 初期需至少存入 0.1 ETH；每 1000 天上调 0.1 ETH |
+| 实际发行 | 自动确定资格，开放持续领取 | 只有主动 `claim()` 后才铸造，未领取份额可能作废 |
+| 运营网络 | 允许自由竞争与制度演化 | Ethereum L1 唯一发行；Arbitrum One 已有标准桥接 DC1 代币，不独立发行新币 |
+
+**三件不同的事：** 相同数量的代币不等于相同购买力；地址公平不等于人格公平；存入 ETH 获得领取资格不等于用 ETH 买入 DC1。
+
+## 1. 目标与价值边界
+
+### 1.1 人格原则
+
+我们的长期分配理想是：每个自然人拥有平等的基础发行资格，无需证明已有财富、劳动贡献、智力、工作能力或市场需求。劳动应当是权利和自由，不是获得基础生存保障的义务。
+
+一个社会可同时允许市场按贡献支付差异化报酬，并提供不以劳动为条件的基本收入。设个人总货币收入为
+
+\[
+Y_i(t)=b_i(t)+R_i(t),\qquad b_i(t)=b(t)\quad\text{（理想人格模型）}
+\]
+
+其中 \(R_i\) 可来自劳动、创新、投资、交易或其他自愿活动。DayCoin 无权决定个人的全部收入，只尝试为其中一项基础货币发行建立规则。**基础发行资格平等不等于存量财富平等，也不等于收入结果相等。**
+
+### 1.2 购买力愿景
+
+一个可理解的远期目标是：每人每天获得的 **1 DayCoin**，能够在当地换得相当于两个馒头和两个鸡蛋的基本食物篮子。以人民币 **3 元/天**或美元约 **0.4 美元/天**作为纯情景基准，不是报价、固定汇率、价格承诺或完整营养标准。
+
+令 \(C_{f,i}(t)\) 表示地点 \(i\) 的食物篮子现金成本，\(P_i^{net}(t)\) 表示扣除卖出滑点、手续费与实际兑付障碍后的每枚 DayCoin 可执行价值。定义
+
+\[
+A_i(t)=\frac{P_i^{net}(t)}{C_{f,i}(t)}.
+\]
+
+\(A_i\ge1\) 表示一份当日奖励足以购买该篮子，不表示足以保障完整生活、营养或医疗。项目不追求无限上涨的币价；希望的是足够、可兑现、相对稳定的实际购买力。
+
+### 1.3 自由与权力约束
+
+参与、退出、持有、转账、选择竞争协议应当自愿。协议不应仅为改善表面公平而建立可以任意排除个人的身份审查中心。公开规则、代码可验证与版本竞争优先于创始人的永久裁量权。
+
+## 2. 四类分配依据及其局限
+
+我们区分资本、劳动、进入时间与人格四种分配依据。比特币 PoW 的原始发行与算力相关；权益证明系统的验证收益与质押资本有关；DayCoin 的最终目标是人格发行。首代 ETH 存款实验实际上仍将发行资格与资本绑定。较早参与者可以更早积累币并承担早期风险，但同样数量的新币不代表相同的实际购买力。
+
+设 \(x_i(t)\) 是某期自然人 \(i\) 实际获得的新发行量，\(N\) 为研究范围内全部自然人。Jain 指数为
+
+\[
+J(t)=\frac{(\sum_i x_i)^2}{N\sum_i x_i^2}.
+\]
+
+若每人获得同样的**正份额**，\(J=1\)；若仅一人获得全部，\(J=1/N\)；若所有人均未获得新币，则分母为零，**该期 \(J\) 未定义**，不能视为公平达成。**计算单位必须是自然人，不能用地址冒充自然人。** 未领取者按零计入，且应同步披露覆盖率，才能暴露被排除人群。
+
+定义四类互不替代的评估指标：
+
+1. **覆盖率 \(C\)**：实际得到基础份额的唯一自然人数 / 目标人口。无身份数据时只能给出估计区间。
+2. **集中度 \(J\)**：按最终受益自然人计量的新发行公平指数，同时报告最大持有者份额、Gini 等补充指标。
+3. **准入成本 \(K\)**：满足资格所需资本占用、机会成本、交易费用、技术门槛和资金损失风险，尤其测量低财富群体。
+4. **购买力 \(A\)**：一份奖励能够真实购买多少当地基础食物，以及可兑现这种购买力的人数 \(H\)。
+
+另需单列**代际指标**：按不同加入年份比较相同参与时长的累计领取、真实参与成本、净购买力，不把名义 1 DayCoin 的跨年相等误当作生活水平相等。
+
+## 3. DC1 正式机制与部署边界
+
+唯一当前正式源码为 [`contracts/DayCoinV1.sol`](contracts/DayCoinV1.sol)。早期 `UBIC1V02.sol` 和历史规范保留在 Git 修订 [`b8d6fb3`](https://github.com/picasso250/daycoin/tree/b8d6fb3)，不在当前默认构建目录，也不是 DC1 的链上身份。
+
+DC1 是 ERC-20 Burnable，Name `DayCoin V1`，Symbol `DC1`，18 位小数，无 Owner、管理员任意增发、暂停、升级或救援入口。ETH 是用户记录在合约内、通过 `withdraw()` 尝试退还的本金；**它不生息，也不是赎回 DC1 的准备金**。
+
+| 固定参数 | DC1 规则 |
+| --- | --- |
+| 主网及 Chain ID | Ethereum Mainnet，`1` |
+| 初始资格门槛 | `0.1 ETH` |
+| 门槛调整 | 自合约创世起每 1000 天提高 `0.1 ETH` |
+| 合格时的发行速率 | 每地址每 86400 秒累计 `1 DC1`（按秒计算） |
+| 仓位 | 每地址一份本金及计时游标；多存不增加同一地址每日发行速率 |
+| 实际铸造 | 仅在用户主动 `claim()` 时发生 |
+| 合约权限 | 无 Owner、无代理升级、无管理员铸币或暂停 |
+
+### 3.1 用户操作与风险
+
+- **Deposit**：向合约存入任意正额 ETH。再次存入会增加本金、重置计时游标，并不可逆地放弃所有此前未领取的奖励；未达到资格门槛时没有新奖励。
+- **资格门槛**：从合约创世时刻开始，\(k(t)=0.1\,\mathrm{ETH}\times(1+\lfloor t/1000\,\mathrm{days}\rfloor)\)。门槛每满 1000 天提高 0.1 ETH；这是资格门槛，不是转给发行人的购买价。
+- **Claim**：合格期间以每 86400 秒 1 枚的速率累计；用户发起领取时才实际铸币，可领取小数。当前门槛失格后，仍可领取过往符合条件时已经累计的奖励；失格期间不累计。每次采用向下取整，微小余数不结转。
+- **Withdraw**：随时尝试退还该地址全部 ETH 本金，不允许部分提款，且不会自动领取奖励；未领取奖励全部放弃。Gas 单独支付。合约账户若不能接收原生 ETH，本金可能无法提回。
+- **Burn**：代币持有人可自愿销毁拥有的代币。没有自动销毁死亡者余额、强制价格管理或赎回锚。
+
+例如：一个地址在创世时存入 0.1 ETH，可合格累计首 1000 天；第 1000 天门槛升至 0.2 ETH，此仓位停止产生新奖励，但旧奖励仍可在之后领取。若先执行追加 Deposit 而未 Claim，旧奖励作废；若先 Claim 再补存，旧奖励保留。较大本金不能让同一地址每日产生更多币，但足以维持更长时间的资格；控制多个地址则可以并行领取。
+
+**真实主网状态（2026-10-17）：** DC1 已完成首次真实钱包 Deposit、Claim、Withdraw 闭环，且从区块事件、ETH 余额及 ERC-20 铸造量复核一致。独立第三方安全审计仍未完成；单次成功不足以保证所有钱包类型、恶意调用和长期经济情形都安全。详见第 3.3 节及附录 A。
+
+### 3.2 最小实现与可验证性
+
+DayCoin 选择以尽可能简单的技术机制开始实验。正式 [DayCoin V1 合约](contracts/DayCoinV1.sol)的项目自有 Solidity 源文件为 **108 行**（包含注释和文件内空行，不计末尾换行）；**不包括继承的 OpenZeppelin 依赖实现**。
+
+核心自定义仓位结构仅包含两个字段：`principal`（可退 ETH 本金）与 `cursor`（奖励时间游标）。发行逻辑围绕 `deposit()`、`claim()`、`withdraw()` 三个主要用户操作展开，标准 ERC-20 转账及自愿销毁功能由 OpenZeppelin 组件提供。
+
+| 工程特征 | DC1 正式实现 |
+| --- | --- |
+| 项目自有 Solidity 源文件 | 108 行（含注释及空行） |
+| 每个地址的自定义仓位字段 | 2 个：`principal`、`cursor` |
+| 主要用户资金操作 | 3 个：`deposit()`、`claim()`、`withdraw()` |
+| Owner 或管理员特权 | 无 |
+| 代理升级与任意管理员增发 | 无 |
+| 管理员暂停与救援 | 无 |
+| 标准代币及安全依赖 | OpenZeppelin ERC20、ERC20Burnable、ReentrancyGuard、SafeCast |
+
+减少功能、状态变量、复杂分支与管理员权限，可以降低人工理解和测试的负担，使规则更容易接受独立审查。但**代码行数与漏洞数量不存在可靠的简单比例关系**：单行关键错误也可能造成严重损失；简短源码亦可能引入更大规模的依赖代码。不可升级还意味着发现漏洞后难以修复原合约。
+
+极简设计存在明确的使用代价：追加存款会放弃未领取奖励，提款不可部分执行；无法接收原生 ETH 的合约钱包可能无法取回本金。这些行为必须在前端及正式规格中显著披露。公开源码、单元测试和代码简短都不能取代依赖审查、部署字节码核对、独立安全审计与真实钱包端到端测试。
+
+DC1 实际只变更了历史 v0.2 的合约名、ERC-20 名称/符号与注释；已重新编译、运行单元测试并核验链上部署字节码。**这不代表经过独立安全审计，也不代表 DC1 与旧合约在链上是同一个资产。**
+
+**最小代码、最少权力、最大可验证性。**  
+*Minimal Code. Minimal Authority. Maximum Verifiability.*
+
+### 3.3 真实 Ethereum 主网操作验证
+
+我们采用一个普通外部账户，从 0.1 ETH 合格仓位开始，依次执行三次真实主网交易（所有时间均为 UTC）：
+
+| 步骤 | 区块 / 时间 | 链上结果 | 实际 Gas 费用 |
+| --- | --- | --- | ---: |
+| [Deposit](https://etherscan.io/tx/0x87b53a7cc289ff0de88e711252c82185d2bd992e44bda7ea946804e92b182b20) | `26211013` · 08:14:59 | `Deposited`：本金 0.1 ETH | 0.000015376944448944 ETH |
+| [Claim](https://etherscan.io/tx/0x4ec4d1c787977df07d51c4d74bd88d198a6dfce929e329bf8751948ff0b91701) | `26211304` · 09:13:23 | `Claimed` + 零地址 `Transfer`：铸造 0.040555555555555555 DC1 | 0.000016112065725104 ETH |
+| [Withdraw](https://etherscan.io/tx/0xfb241e5b3b201b488909f75f93f8834d96679613611bbe1738936dab7a9ffadf) | `26211307` · 09:13:59 | `Withdrawn`：退还本金 0.1 ETH | 0.000007670007468144 ETH |
+
+首次 Deposit 至 Claim 的链上时间差为 **3504 秒**。与实际铸造量严格对应：
+
+\[
+\left\lfloor\frac{3504\times10^{18}}{86400}\right\rfloor
+=40555555555555555\ \text{最小单位}
+=0.040555555555555555\ \mathrm{DC1}.
+\]
+
+在 Claim 至 Withdraw 之间又经过 36 秒，这段尚未领取的资格时间因提款而被放弃。区块 `26211306` 时合约 ETH 余额为 0.1 ETH，提款所在区块 `26211307` 后为 0 ETH；同一地址仓位本金和 `pending` 均归零，而 **0.040555555555555555 DC1 的已铸造余额仍然存在**。三笔交易费用合计 **0.000039159017642192 ETH**；本金完整取回，但 Gas 不退还。
+
+**证明边界：** 此次实证支持标准外部账户在该区间内的存款记录、按秒铸造、提款以及奖励与本金分离的行为；配套单元、模拟 EVM 和浏览器测试检验更多分支。它**不等于第三方安全审计**，也没有实证验证第 1000 天的真实主网情形、极端拥堵、所有智能合约钱包或未来市场价格。编译产物与主网字节码的核对属于可重现的部署一致性检查，不能据此宣称源代码已经获得独立审计。
+
+## 4. 供应与通胀：奖励产生不等于代币铸造
+
+用年为时间单位，令 \(n_a(t)\in\{0,1\}\) 表示地址 \(a\) 在时刻 \(t\) 是否具备新奖励资格，每年最大速率 \(q=365\) 枚（忽略秒数、闰年与微小取整）。令 \(B(t)\) 为累计真实销毁量。理论累计发行权为
+
+\[
+E(t)=\sum_a\int_0^t q n_a(u)\,du.
+\]
+
+**这不是 ERC-20 的链上供应量**。在 DC1 合约中，奖励需主动 Claim 才能铸造，未领部分可能因追加存款或提款放弃。定义 \(M(t)\) 为累计实际铸造，\(F(t)\) 为累计已确定放弃的奖励，\(U(t)\) 为仍可领取但尚未铸造的奖励，则理想化会计关系为
+
+\[
+E(t)=M(t)+F(t)+U(t)+\varepsilon(t),\quad S(t)=M(t)-B(t).
+\]
+
+\(\varepsilon\) 表示精度取整以及观测截点造成的微小或未归属差额。任何阶段均不得把 \(E\) 直接当作总供应 \(S\)。更严格的供应方程为
+
+\[
+\dot S(t)=\dot M(t)-\dot B(t).
+\]
+
+因为 Claim 发生在离散交易时刻，\(\dot M\) 实际表现为跳跃；连续时间发行方程 \(\dot S\approx365N-B'\) 只能用于**全部合格奖励及时兑现、没有放弃**的理想化近似。
+
+### 4.1 门槛上升的经济后果
+
+令 ETH 单价为 \(P_E(t)\)，资格门槛对应的美元资本锁定为 \(K(t)=k(t)P_E(t)\)。一名用户若未持续补足余额，可能在下一周期失去新奖励资格。因此有效仓位 \(N(t)\) 不是简单的总注册地址数，也不一定单调增长。
+
+直观理解：假设有固定的 \(N\) 个地址始终合格、奖励全部及时铸造、没有销毁，第一年形成约 \(365N\) 枚供应，第二年再增加同样数量。每年新增绝对数量没变，但它占存量的比例会逐年下降。以年为时间单位、初始供应为零：
+
+\[
+S(t)=365Nt,\qquad g_S(t)=\frac{\dot S(t)}{S(t)}=\frac1t,\qquad t>0.
+\]
+
+这个 \(1/t\) 是**连续、满额铸造的理想化存量增长率**，不是目前真实链上年化通胀率，也不是价格通胀率。
+
+2026 年启动至 2050 年约 24 年，恒定参与者时年化瞬时新增率约 \(1/24=4.17\%\)，不是 3%。若从零开始且 \(N(t)\) 单调增加，则 \(S(t)\le365N(t)t\)，故 \(g_S(t)\ge1/t\)；实际 Claim 迟滞或奖励放弃还可进一步改变链上口径。达到全球人口 100 亿的时间不能被机械地当作发行起点。
+
+人口增长与覆盖率增长也必须分开：\(N_{real}(t)=H_{pop}(t)a(t)\)，其中 \(a(t)\) 是真实参与覆盖率。只有覆盖率趋稳且已解决一人一份，人口增长才有可能近似决定发行参与者增长。
+
+## 5. 参与成本与资本仓位均衡
+
+设单仓年化可能铸造的 DayCoin 为 \(q\)，每枚成交价 \(P\)，资格 ETH 本金的美元价值为 \(K\)，机会成本与风险补偿合计年率为 \(r\)，Gas 和维护支出合计为 \(G\)。假设仓位全年合格、奖励均领取且可以按报价卖出，则年度净经济盈余近似为
+
+\[
+\Pi=qP-Kr-G,\qquad P^*=\frac{Kr+G}{q}.
+\]
+
+这个公式描述的是**假设用户可以出售所得代币时的参与收支平衡价，而不是代币价格下限**：ETH 本金仍承担币价波动、合约失败及可用性风险；若只合格 \(\tau\) 年，或需要额外 Claim 费用，必须调整产出与费用。表中数字均为教学假设，不是当日行情：
+
+| 情景 | ETH 假设价格 | ETH 门槛 | 综合年率 \(r\) | 年费 \(G\) | 单仓收支平衡 DayCoin 价 |
+|---|---:|---:|---:|---:|---:|
+| 低成本 | $3,000 | 0.1 ETH | 3% | $3 | $0.0329 |
+| 基准 | $3,000 | 0.1 ETH | 5% | $5 | $0.0548 |
+| 成本较高 | $3,000 | 0.2 ETH | 8% | $12 | $0.1644 |
+| 更高门槛 | $3,000 | 0.4 ETH | 8% | $12 | $0.2959 |
+
+在基准情景下，若 \(P=\$0.40\)，单仓毛产出约 \(365\times0.4=\$146/年\)，减去假设成本 \(\$20\)，得到约 **$126/年** 的条件性净盈余。这并非无风险回报；币价若无法卖出、Gas 超预期、ETH 发生价格波动或合约受损，结果会不同。
+
+### 5.1 资本与多地址
+
+若某人可投入 \(W_i\) 美元 ETH，最简单的仓位上界为
+
+\[
+ n_i\le\left\lfloor \frac{W_i}{K(t)}\right\rfloor,\quad x_i\approx365n_i\quad\text{（全年合格且领取）}.
+\]
+
+单地址多存不提高日发行速率，但允许资本持有者拆成多个地址。由此产生两条相反的结果：长期持续发行可以改善后来者获得新增份额的机会；在同一时期，富裕者又能占有更多合格仓位。因此“每地址公平”不能证明“每人公平”。
+
+进一步设有效仓位需求为 \(N(P,K,r,G,\mathcal R)\)，\(\mathcal R\) 包括风险、预期、替代收益和操作摩擦。价格提高一般会在其他条件不变时提高新仓位激励，但不保证实际仓位一定增加（ETH 有限、Gas、风险或合约规则均可限制）。
+
+## 6. 价格—仓位—发行的反馈与均衡
+
+直观理解：若 DC1 被市场认为更值钱，更多人可能愿意提供 ETH、建立地址并领取；但领取者出售新增代币也可能压低价格。因此发行不是预先固定的总量曲线。
+
+DC1 的参与不仅改变潜在货币需求，也改变未来发行速度：
+
+\[
+P\uparrow\;\Rightarrow\; \Pi\uparrow\;\Rightarrow\;N_{address}\uparrow\;\Rightarrow\;\text{合格奖励生成速率}\uparrow.
+\]
+
+如果领取者将奖励出售，新增供给可能压低价格，构成**有条件的负反馈**，但绝非自动稳定机制；投机买盘、仓位激增、领取延迟、ETH 价格和门槛阶跃均可能造成更强的波动。
+
+令 \(D(t)\) 表示所有愿意持有 DayCoin 的参与者在给定价格下的总美元货币需求估值，则作为会计化的简化均衡表示，
+
+\[
+P(t)=\frac{D(t)}{S(t)},\qquad g_P=g_D-g_S.
+\]
+
+**注意**：\(D\) 在这里近似指按市价计的持币总价值，本来就依赖 \(P\) 和实际持币行为。因此 \(P=D/S\) 首先是会计恒等式，**不能独立预测价格**；没有持币需求函数、可执行流动性与预期模型，代入任意“未来需求总额”只会制造循环论证。
+
+### 6.1 动态可证伪模型
+
+最小的动态反馈系统可写为
+
+\[
+\begin{aligned}
+E'(t)&=365N(P(t),K(t),r,G,\mathcal R),\\
+S(t)&=M(t)-B(t),\\
+D(t)&=D_{use}(t)+D_{save}(t)+D_{spec}(t),\\
+P(t)&=\mathcal P\big(D(t),S(t),\text{市场深度与预期}\big).
+\end{aligned}
+\]
+
+\(E'\) 是合格奖励产生速率，\(M\) 是实际 Claim 铸造。使用需求、储蓄需求与投机需求不可仅凭交易额分辨。无需提前假设价格必涨或必跌。
+
+一个简化弹性思想实验：若仓位对价格的弹性 \(\eta=\partial\ln N/\partial\ln P\)，价格因独立需求冲击上升 10%，在其他条件不变时，新合格仓位近似变化 \(10\eta\%\)。若 \(\eta=0\)，供应生成速率暂不响应；若 \(\eta=1\)，可增加约 10%；若 \(\eta=3\)，可增加约 30%。**这些只描述局部反应，不是预测**，且长期价格还取决于实际铸造与出售速度。
+
+### 6.2 首轮必须收集的数据
+
+报告按日、周、月统计的合格地址数、ETH 锁定、门槛阶段、理论累计奖励、实际 Claim 铸造、因存取款放弃的奖励、Burn、领取 Gas、领取后去向、交易滑点和可执行深度。使用不同时间窗估计 \(\eta\)，区分新资金建仓、老用户拆仓和钱包重复控制者。价格上涨可能本身吸引参与者，单纯相关性不能建立因果方向。
+
+至少检验三类情景：无可持续需求（价格趋弱）、采用增长与供应共同增加（价格不确定）、形成真实储蓄和交易需求（价格可能稳住）。
+
+## 7. 时间、人口与生产力的长期模型
+
+即使产出增长很快，持有 DC1 的人也未必因此受益：只有当其能在真实交易中交换到更多商品服务，购买力假说才算得到支持。
+
+将发行年龄、人口增长与生产力增长分开研究。长期全球人口趋稳是情景假设，不是 DayCoin 对具体年份的承诺。若理想人格领取人数稳定为 \(N\)，无净销毁且奖励足额实际铸造，\(S\sim365Nt\)，存量发行率趋近零。人死后应停止未来资格，但不应自动剥夺其已持有可继承代币；身份验证的公平、隐私与错误终止问题尚未解决。
+
+令 \(Y(t)\) 为实际采用 DayCoin 计价的经济体的真实产出，\(V(t)\) 为相应货币流通速度，\(Q(t)\) 为 DayCoin 商品价格指数，则在货币数量模型的强假设下：
+
+\[
+S(t)V(t)=Q(t)Y(t),\qquad g_Q=g_S+g_V-g_Y.
+\]
+
+物价下降（即每枚 DayCoin 购买力提高）的条件是 \(g_Y>g_S+g_V\)。**不能把世界 GDP 增速不加条件地代入仅用于小众交易的 DayCoin 网络。** 还需明确哪些 DayCoin 实际可流通、货币需求稳定性，以及用于交易的真实产出范围。
+
+生产增长亦不等于人口增长。增长核算中的抽象生产函数为 \(Y=AK^\alpha L^{1-\alpha}\)，其中 \(A\) 是全要素生产率；其增长率近似 \(g_Y=g_A+\alpha g_K+(1-\alpha)g_L\)。TFP 包含技术与组织等无法由可测投入解释的剩余，不是单纯的 AI 技术增长率。只有当技术所创造的商品与服务愿意通过 DayCoin 交易、储蓄及估值时，生产力成果才可能转化为 DayCoin 持有者的购买力。
+
+**时间—生产力假说**：一旦人格覆盖率成熟，DayCoin 相对发行率长期下降；若交易使用和储值需求可持续，技术与生产率改善可能在持续发行的同时改善每日基本份额的购买力。它是有条件的长期命题，而非对 2050 年通缩、固定币价或未来升值的承诺。
+
+## 8. 货币价值与真实接受
+
+BTC 的早期经验说明，技术志愿者、实验性交换及少数愿意承担风险的交易对手能够帮助一种没有强制兑付承诺的新资产形成最初市场。但正价格、广泛交易与基本收入功能相差甚远。早期 BTC 披萨交易由愿意接收 BTC 的中间人购买并交付披萨，并非原商家直接收 BTC。这提示 DayCoin 的货币接受可以先从小规模自愿兑换开始。
+
+DayCoin 的潜在需求来自实际交易、储蓄、制度认同和投机。我们不把创始人自愿回购或销毁作为价格担保。无论交易所报价显示多少，基本收入都必须以真实商品可兑现价值检验。
+
+举例：若有 1 亿合格且真实独立的领取者，每天均领取一枚，且 \(P=\$0.4\)，则每日新发行名义价值为 **$4,000 万**，每年为 **$146 亿**。若一半领取者每日卖出，则在参考价格下有约 **$2,000 万/日** 的新增卖盘需要市场吸收（尚不计旧币卖盘、直接消费、做市和跨期库存）。交易额、市值、资产储备与可执行深度不是同一指标。
+
+需要分别检验持有需求、真实支付额、兑换市场深度、交易费用和剧烈抛售情景。要避免仅以“用户增加”或“币价上涨”宣布基本收入成功。
+
+### 8.1 允许沉默的货币实验
+
+一种公开的货币制度，不应只有在创始人不断宣传、社区保持热度或出现活跃交易市场时，才能继续存在。
+
+比特币早期的支持者可以自愿运行节点、验证规则，即使外界几乎无人关注。DayCoin 希望提供另一种低维护的参与方式：在现行 Ethereum DC1 中，一个人只需按公开规则存入符合门槛的 ETH，便可在合格时间内持续累计奖励资格，而无需每天工作、推广项目或征求创始人批准。合约状态和历史由底层区块链保存；**奖励须由持有人主动 Claim 才会实际铸造**，协议不会自行定时执行交易。
+
+时间的力量不仅体现在累计发行量和相对发行率的变化，也体现在可公开核验的制度历史。多年遵守既定规则的记录能够为信任提供证据，但**时间本身不保证安全、采用或购买力**。
+
+现行 DC1 对长期安静参与尤其重要的一项性质是：**质押门槛到期，仅停止此后新奖励的累计，不会自动抹去此前合格时间产生、尚未领取的奖励。** 例如，创世时存入 0.1 ETH 的地址在第 1000 天不再获得新的合格秒数，但只要仍保有原仓位、没有发生会清除奖励的操作，之后仍可以 Claim 先前累计的奖励。资格过期不是领取截止日。
+
+操作顺序至关重要：**在任何追加 Deposit 或 Withdraw 之前应先 Claim**，否则当前 DC1 合约会永久放弃尚未领取的奖励。要继续累计新奖励，还需补足新的门槛；领取和补仓均须自行支付 Gas。上述“可在之后领取”以原合约仍可调用、持有人能够控制账户、且未发生清除奖励的操作为前提，不是无条件的资产担保。
+
+早期理想主义者可以选择长期持有、偶尔操作，也可以在不再认同实验时退出。参与不意味着承担推广义务。创始人表达长期亲自参与的意愿，但该意愿不构成对永远在场、继续投入资金、回购代币或维持币价的可执行承诺；更重要的是，**协议在设计上不应依赖创始人在场才能继续运行**。
+
+**我们允许它默默运行，允许它长时间不被世界理解，也允许它最终失败。最好的长期承诺，是让规则在创始人沉默后仍可被任何人独立验证。**
+
+## 9. 风险、攻击与失败条件
+
+**分配与身份**：一个人可控制多个地址；财富与技术优势可能使名义按地址平等变成按人严重不均。无法从链上直接推断自然人覆盖率。去中心化人格证明仍是开放问题；没有预设强制身份中心。
+
+**智能合约与账户**：不可升级减少管理员权力，也意味着漏洞与设计错误难以修复。追加 Deposit 会清空此前全部待领份额；Withdraw 不自动 Claim；无法接收原生 ETH 的智能合约钱包可能无法取回本金。Gas 飙升、钱包授权、私钥丢失、错误链或错误合约地址，也可能造成真实损失。公开源码、自动测试、一次真实主网闭环与字节码核验**不等于独立安全审计**。
+
+**经济与市场**：货币需求可能不足，价格可能趋于零；持续发行可能加重卖压；投机阶段可能极端波动；ETH 价格变化和周期性资格门槛会扰动参与模型；没有人保证每份奖励可以购买食物。
+
+**监管与现实世界**：不同地区对数字资产、交易、税务和募资活动可能有不同规定。使用者须自行理解适用规则。DayCoin 不是法律意义上的社会保障承诺，也不能替代社会物资供给与公共服务。
+
+**治理与共存**：创始人离开、网站停运或新版出现，不应使已部署的 DC1 自动失效。不同版本各自独立，代币不能因名称相同而自动互换，也不存在强制迁移。即使合约没有 Owner，网站、钱包服务与底层链仍具有自身的运营和安全依赖；不能把“合约无管理员”等同于整个系统不存在其他风险。
+
+至少公开报告下列失败指标：真实独立参与覆盖长期停滞，新增发行极端集中，可执行食物购买力长期不足，提款实质不可用，实际交易与储蓄需求持续缺乏，或发生无法修复的严重安全事件。
+
+## 10. 实验设计与披露准则
+
+**可观测事实**：链上 ETH 本金、资格阶段、地址行为、累计铸造与销毁、交易手续费、实际存在的 DEX 流动性；尚未出现的市场数据应标记为“无数据”，不能填零假装有市场。
+
+**需估计的变量**：唯一自然人数、地址关联、实际卖出用途、场外流动性、人均持币需求、可实际购买的食物。  
+**价值判断**：基本发行资格应该尽可能平等；自由参与与退出高于以中央强制权力实现形式公平。  
+**待证假说**：持续发行可兼顾货币价值；参与增量中的需求可抵消供给增量；长期人口饱和和生产率增长可能提高购买力。
+
+**验证按照不同时间尺度进行：** 首先以真实交易核对合约规则、ETH 退还与 DC1 铸造；然后按日、周、月跟踪有效地址、累计领取、参与成本与流动性；最后才在更长时间窗口研究参与留存、分配集中及可兑现购买力。真实人数不可从地址直接得出，如不能取得可信、合规、尊重隐私的身份数据，就必须报告“未知”或有方法约束的估计区间。
+
+优先披露数据口径、代码版本、链 ID、参数时间区间、模型灵敏度、估计不确定区间与反证结果。不能使用地址数冒充人数，不能使用边际市场报价冒充可兑换的现金流，也不能使用“市值增长”冒充真实社会财富新增。
+
+## 11. 版本演化与长期展望
+
+**截至 2026 年 10 月 20 日，DC1 的新增发行仍只发生在 Ethereum Mainnet 原生合约；Arbitrum One 已存在通过其标准桥建立的 DC1 映射代币。** L2 代币不是额外的每日领取合约，既不改变 L1 的 0.1 ETH 资格、按秒累计与领取机制，也不是 DC2。Sepolia 的 DC1 仍是独立的测试资产。
+
+### 11.1 主网与 Arbitrum 映射合约
+
+| 角色 | 网络 | 合约地址 |
+| --- | --- | --- |
+| 原生 DC1，唯一现行发行端 | Ethereum Mainnet（Chain ID 1） | [`0x5473aac7ed5c5b14c4E7e2c8a8844f8e3FC92715`](https://etherscan.io/address/0x5473aac7ed5c5b14c4E7e2c8a8844f8e3FC92715) |
+| 经标准桥映射的 DC1 | Arbitrum One（Chain ID 42161） | [`0xDa7f5A3e68145Ad5125216d40D58729bEF5275f7`](https://arbiscan.io/address/0xDa7f5A3e68145Ad5125216d40D58729bEF5275f7) |
+
+2026 年 10 月 20 日使用 Arbitrum RPC 只读核验：L2 合约 `name()` 为 DayCoin V1、`symbol()` 为 DC1、`decimals()` 为 18；`l1Address()` 返回上面的 Ethereum 主网 DC1 合约。当时 L2 `totalSupply()` 为 **1 DC1**，地址 `0x5E81BF553E9Ab75872a47bAd30A0fd3589AD215E` 的 `balanceOf()` 也是 **1 DC1**。这只是时间点快照，不意味着总量永久保持 1 枚，也不构成对未来桥接可用性的保证。
+
+标准桥转移原生代币的表示形式，而不是凭空增加独立的 DC1 发行资格。审计货币供应时，**必须把 L1 的桥内锁定资产与 L2 映射资产对应核算，不能把它们相加认作两个独立发行量**。低手续费的 L2 使微量转赠更可行；返还 L1 需要遵守跨链提现流程、等待时间并支付网络费用。
+
+### 11.2 赠币实验、风险和信任边界
+
+可考虑从现有 L2 持仓向 10 个地址各赠送 0.1 DC1，但**拟议活动并非已经全部发放**，最终名额、身份规则、发送交易及余额必须公开可核验。接收已发行的 DC1 **不需要抵押 0.1 ETH**，接收本身也无需签名或由收件人支付 Gas；以后自行转账需要 Arbitrum ETH。代币没有保证价格、流动性或购买力。公开提交地址会把收件人的社交身份与钱包关联起来。
+
+**安全边界：L1 发行合约无 Owner，不代表 Arbitrum 标准桥、跨链消息机制或 L2 基础设施无管理员。** 桥接依赖网桥合约及其治理、L1/L2 最终性、Sequencer、跨链消息处理、网络可用性等。标准桥可能引入合约漏洞、治理变更、提现延迟和错误链／错误地址风险。本文不承诺完全去信任化的跨链桥、即时兑现或自动跨链增发。
+
+协议不享有排斥竞争者的正统权威。在适用许可和区块链规则允许的范围内，任何人都可以独立复制、修改、部署和竞争；**项目方不必认可、注册或许可某个竞争协议，它也不会因此自动变成现有 DC1 或获得现有 DC1 的资产与供应量**。
+
+DC1 不自动升级为 DC2；版本之间不存在强制迁移、价值承诺或天然正统。ETH 资格门槛按 DC1 的既有公式上调，与推出新版本是两件事。未来若有人开发更接近自然人身份的发行机制，仍须单独解决隐私、反女巫、自由退出、不可排除及真实可用性等问题；我们不把远景当成既有能力。
+
+## 结语
+
+我们提出一种公开、可被反驳的实验 DayCoin：**在不给任何人任意更改发行规则权力的同时，让后来者始终有机会在明确门槛下参与新增发行；并继续寻找更接近真正“一人一份”的机制。** DC1 目前并未消除资本资格门槛，未来门槛还会提高。
+
+最初的研究目标不是价格上涨，而是可重复验证的存取款与发行、透明披露资本与参与成本、追踪新发行的集中度，并持续询问一份代币是否拥有可兑现的真实购买力。若结果不支持理想，就应公开失败，而不是修改叙述掩盖它。
+
+**自由地参与，向公平前行。**
+
+---
+
+## 附录 A：链上身份、代码与首轮验证证据
+
+### A.1 正式主网合约与编译记录
+
+| 项目 | 已验证值 |
+| --- | --- |
+| 网络 | Ethereum Mainnet · Chain ID `1` |
+| 合约 / ERC-20 Name / Symbol | `DayCoinV1` / `DayCoin V1` / `DC1` |
+| 合约地址 | [`0x5473aac7ed5c5b14c4E7e2c8a8844f8e3FC92715`](https://etherscan.io/address/0x5473aac7ed5c5b14c4E7e2c8a8844f8e3FC92715) |
+| [部署交易](https://etherscan.io/tx/0x868a542a0953ecf40458b7750d3b4082a5e74e551a437d903c01ac9e549e9155) | `0x868a542a0953ecf40458b7750d3b4082a5e74e551a437d903c01ac9e549e9155` |
+| 部署区块 | `26210644` |
+| 创世时间（UTC） | 2026-10-17 07:00:59（链上 `genesisTime`） |
+| Solidity | `0.8.37` · EVM Shanghai · 优化 runs=200 |
+| Creation Hash（Keccak-256） | `0xd3888c5525657300e00c91245fcc9fdfde4aebfced36a92639522499362532f6` |
+| 部署后 Runtime Hash（Keccak-256） | `0xfdde03bc7708ba27ee8fae35e8c643e7bff09d1754dbdf173514417d33109c2c` |
+
+源码与测试：[`contracts/DayCoinV1.sol`](contracts/DayCoinV1.sol)、[`scripts/compile.mjs`](scripts/compile.mjs)、[`test/dc1.test.mjs`](test/dc1.test.mjs)、[GitHub Actions](https://github.com/picasso250/daycoin/actions/runs/39015124421)。可重复执行 `npm run build`，并在具备原始部署 Journal 与只读 RPC 的环境中执行 `npm run verify -- .env.mainnet artifacts/DayCoinV1.json`。部署已结束，**不得为核验而重新广播部署**。
+
+注意：Solidity 编译元数据依赖精确编译输入和换行格式，仓库为重现当时产物保留只读历史编译输入；Runtime Hash 包含构造时确定的 immutable 值，应对照正确主网部署而不是把原始模板字节码机械比对。仓库核验是**部署一致性检查**，不代表第三方审计或全部资产安全性结论。
+
+### A.2 主网 Deposit / Claim / Withdraw
+
+测试地址：`0x5E81BF553E9Ab75872a47bAd30A0fd3589AD215E`。交易与金额、区块、Gas 见第 3.3 节。首轮验证后在区块 `26211314` 的只读链上快照：
+
+| 观察量 | 值 |
+| --- | ---: |
+| 该地址 ETH 仓位本金 | 0 ETH |
+| 该地址待领取 `pending` | 0 DC1 |
+| 该地址已持有 DC1 | 0.040555555555555555 DC1 |
+| 合约中 ETH 余额 | 0 ETH |
+| ERC-20 全网 `totalSupply` | 0.040555555555555555 DC1 |
+
+一次成功操作不等于用户身份覆盖、可交易市场深度、代币价值或长期安全性均已得到证明。未来新增交易会改变实时状态；以上数值是**指定区块快照**而非永久常量。
+
+### A.3 Sepolia 与历史实验
+
+- [DC1 Sepolia 独立测试合约](https://sepolia.etherscan.io/address/0xBB322A88f2ED0EdFd3632825Cf44Bbb62B93Bd26)，Chain ID `11155111`：不与 Ethereum Mainnet 合约共享 ERC-20 余额或供应量。
+- [历史 UBIC1 v0.2 源码](https://github.com/picasso250/daycoin/blob/b8d6fb3/contracts/UBIC1V02.sol)与[历史 v0.2 规范](https://github.com/picasso250/daycoin/blob/b8d6fb3/UBIC1-V0.2.md)，均非当前 DC1 部署身份。
+- 历史 UBIC1 v0.2 Sepolia 测试合约：`0x407892d5606b0FB91D77C62aC306566E01963674`，与 DC1 Sepolia 地址不同。
+- [当前项目仓库](https://github.com/picasso250/daycoin)及[理念宣言](%E5%AE%A3%E8%A8%80.md)；旧的 `ubi.io99.xyz` 是历史 UBIC1 界面，不代表 DC1。
+
+## 附录 B：术语说明
+
+- **DayCoin**：项目品牌与长期协议家族名称；传播语为 *One Coin One Day*。
+- **DC1**：Ethereum 主网上的第一代协议及代币，ERC-20 Name `DayCoin V1`、Symbol `DC1`；Sepolia 的同名合约为独立测试资产，身份必须同时由网络和合约地址确定。
+- **UBIC1**：已经存在的历史实验名称，包括独立的历史 v0.1 部署与 Sepolia v0.2 测试部署；它们不会因 DayCoin / DC1 品牌变更而被修改、撤销或自动迁移。
+- **人格发行**：以唯一自然人身份而非地址数量为发行基础的理想机制。
+- **合格地址**：在特定合约与时刻满足本金门槛的链上地址，不等于自然人。
+- **理论奖励**：按合格秒数累计的潜在领取份额，尚不一定已 Claim，也可能因用户操作被放弃。
+- **实际供应**：链上累计实际铸造减已销毁 ERC-20 数量；与未领取奖励、潜在未来发行量不同。
+
+
+---
+
+# Manifesto — English
+
+Source: https://daycoin.io99.xyz/manifesto
+
+# The DayCoin Manifesto
+
+*DayCoin · One Coin One Day · Discussion draft v0.2 · October 2026*
+
+> **Join freely. Move toward fairness.**
+>
+> Freedom is the principle. Equality is the goal. Experimentation is the method.
+
+This manifesto is a draft to be questioned, revised and challenged. It is neither investment advice nor a technical specification for a deployed contract. **DayCoin** is the project brand and long-term protocol family. Its first generation, **DC1**, is deployed on Ethereum Mainnet (Chain ID 1, contract `0x5473aac7ed5c5b14c4E7e2c8a8844f8e3FC92715`), with ERC-20 Name `DayCoin V1` and Symbol `DC1`. The previously deployed **UBIC1** is a separate historical experiment that cannot be renamed, revoked or upgraded. These names do not refer to one on-chain asset. Each contract's capabilities are determined by its code and verification evidence.
+
+## 1. Money should not belong only to a few
+
+We live in an age of growing productive capacity. Technology lets us produce more goods and services, but how wealth is distributed still depends on institutions we create. Money is among the most important of them.
+
+**Who gets to create money? Who receives it when it is created?**
+
+Bitcoin inspired us. It showed that people can voluntarily use a digital asset with no central issuer, governed by public rules. We respect that achievement. We also want to explore beyond it.
+
+Decentralization does not automatically make distribution fair. Computing power, energy, capital, technical skill and time of entry still shape access to newly issued money. Newcomers can acquire bitcoin through exchange, but that is different from participating in its original issuance.
+
+We want to try another arrangement: **keep opportunities to receive newly issued money open to newcomers, and narrow the differences in those opportunities between people.**
+
+We have not proved any distribution perfectly fair, nor do we dismiss the risks early participants take. We simply believe that Bitcoin's creation did not exhaust the possibilities of monetary design.
+
+## 2. Freedom is the principle. Equality is the goal.
+
+We seek both freedom and equality without pretending they always fit together easily.
+
+Freedom means choosing whether to join, hold, trade, leave or create competing rules, without asking a founder's permission.
+
+Equality means making access to new issuance as independent as possible of how much capital a person owns, where they were born or when they entered the world.
+
+**We will not manufacture the appearance of equality by building a new center of power that can arbitrarily scrutinize, exclude or control participants.**
+
+Nor will we claim that people are equal merely because the same rules apply to every address.
+
+When freedom and equality conflict, we protect the space for voluntary participation, exit and competition, and openly acknowledge the inequalities that remain. We choose to keep experimenting, rather than call a compromise a victory.
+
+## 3. Scarcity need not be money's only ideal
+
+Bitcoin chose a supply cap and periodic halvings. We want to study another path: **ongoing issuance, without a predetermined end to issuance.**
+
+If the number of eligible addresses stays constant and each receives new coins at a fixed rate, the absolute amount added can stay constant while its proportion of existing supply falls over time.
+
+If eligible participation grows, total issuance can grow with it. Such a response might soften some price shocks from adoption. It could also create new volatility through speculation, claims and selling.
+
+We do not know the answer. Continuous issuance guarantees neither stable prices nor appreciation. More participating addresses do not mean a proportional rise in real population, consumption or production.
+
+**Make supply rules transparent. Leave prices to the market. Put hypotheses to the test.**
+
+We do not intend to rush into changing chosen issuance rules merely to make an inflation figure look smaller.
+
+## 4. Money can have value as money
+
+A digital asset need not have an industrial use for people to want to hold it.
+
+People may value its verifiability, transferability, capacity to store value and possibility of future acceptance. Bitcoin's history encourages us to take that possibility seriously.
+
+But a possibility is not a guarantee of value.
+
+Some buy because they expect appreciation. Some participate in issuance because they expect output to exceed the opportunity cost of their ETH. Others may simply want money governed by different rules. All three motives can coexist. None guarantees the arrival of the next user.
+
+DayCoin must compete on whether its rules deserve lasting voluntary adoption, not on a promise that its price will rise.
+
+## 5. Public rules for issuance. Personal choice in burning.
+
+New issuance should follow rules published in advance and open to verification, rather than a founder's response to price movements.
+
+Holders should be free to dispose of tokens they legitimately own, including voluntary destruction where the specific contract supports it.
+
+Our principle is therefore:
+
+**Public rules for issuance. Personal choice in burning.**
+
+A founder or any participant may voluntarily spend their own money to buy and burn tokens. That is not a protocol price guarantee or compulsory buyback. It grants no privilege to rewrite issuance rules.
+
+Burning reduces supply but does not guarantee a higher market price, and any benefit need not be distributed equally. We will not present voluntary burning as a sure-profit mechanism.
+
+## 6. A first step is not a fulfilled ideal
+
+Our original ambition was simple: **One Person, One Coin, Every Day.**
+
+But one natural person can control countless blockchain addresses. Without a trustworthy proof of uniqueness that does not abuse its power, one share per address is never one share per person.
+
+The historical UBIC1 experiment used ETH deposits to establish claim eligibility. Eligible addresses could receive tokens under its rules, while people with more capital could manage more addresses and receive more shares.
+
+**It was not universal basic income, and it did not achieve equality of wealth.**
+
+DC1 is deployed as a separate contract and does not automatically change old UBIC1. Its Mainnet address and rules are public in the [README](README.md). A statement of ideals must not be mistaken for an on-chain promise.
+
+We are willing to take the first step, and to record honestly how far it remains from the destination.
+
+## 7. A founder should not hold permanent power
+
+We do not want trust in a system to depend on a founder remaining benevolent forever.
+
+Our direction is public source, fixed core rules and rejection of arbitrary upgrades and administrator privileges. Anyone should be able to inspect, question, leave or build another system.
+
+A deployed, non-upgradeable contract does not automatically cease to exist because its developer changes a name or releases a successor. A future DC2, DC3 or differently named competitor gains no inherent legitimacy from a higher number or the same author.
+
+New experiments must earn trust through their own design, evidence and voluntary adoption. Migration must not be forced; value is not automatically inherited.
+
+**If the founder leaves one day, we hope to leave rules that can keep running independently, not followers waiting for instructions.**
+
+## 8. We do not promise success
+
+Nobody may use DayCoin.
+
+It may fail to generate lasting monetary demand, or fail because of capital advantage, identity problems, contract defects, transaction costs or speculation. Its tokens may have no liquidity, and their price may fall to zero.
+
+Open source is not a security audit. A contract that cannot be upgraded may also be difficult to repair. Depositing ETH is not a risk-free return, and tokens confer no redemption right over deposited principal.
+
+We want to publish assumptions, mathematical models, implementation details and records of failure, so that others can test and even overturn our judgments.
+
+Idealism does not mean refusing evidence. Quite the opposite: **if a system has real merit, it should withstand criticism.**
+
+## 9. An invitation
+
+We do not ask anyone to believe in DayCoin or buy its tokens.
+
+We welcome critics who find code vulnerabilities, flawed economic models, unfair distribution or inconsistent values. We welcome anyone who borrows the idea and builds something better, without seeking our permission.
+
+The question is not whether a founder can successfully launch a coin. It is this:
+
+**Can an ordinary person, without coercive power, create a system that gradually makes distribution fairer through public rules, voluntary participation and persistence, without first conquering society?**
+
+Bitcoin gave us reason to believe that another monetary system can be created.
+
+We want to keep trying.
+
+**Join freely. Move toward fairness.**
+
+---
+
+*DayCoin — One Coin One Day*
+
+*Open code. Verifiable rules. Voluntary participation. An unwritten future.*
+
+*This is a draft statement of ideas for continuing discussion. It is not an investment solicitation, a promise of returns, a whitepaper or a guarantee concerning any particular contract.*
+
+
+---
+
+# 宣言 — 中文
+
+Source: https://daycoin.io99.xyz/zh/manifesto
+
+# DayCoin 宣言
+
+*DayCoin · One Coin One Day · 讨论草稿 v0.2 · 2026 年 10 月*
+
+> **自由地参与，向公平前行。**
+>
+> 自由是原则，平等是目标，实验是方法。
+
+这是一份可以被质疑、修改和反驳的宣言草稿，不是投资建议，也不是已部署合约的技术规格。**DayCoin** 是项目品牌与长期协议家族名称；第一代 **DC1** 已部署 Ethereum 主网（Chain ID 1，合约 `0x5473aac7ed5c5b14c4E7e2c8a8844f8e3FC92715`），ERC-20 Name 为 `DayCoin V1`，Symbol 为 `DC1`。此前已部署的 **UBIC1** 是独立的历史实验，无法更名、撤销或升级。不要将这些名称视为同一链上资产。具体合约及其权利，以相应链上代码和验证结果为准。
+
+## 一、货币不应该只属于少数人
+
+我们生活在一个生产力不断增长的时代。
+
+技术让人类能够生产越来越多的商品与服务，但财富如何分配，仍然取决于人类创造的制度。货币是其中最重要的制度之一。
+
+**谁有权创造货币？新创造的货币流向谁？**
+
+比特币的成功启发了我们。它向世界证明，人们可以自愿使用一种没有中央发行者、按照公开规则运行的数字资产。我们尊重这一成就，却不满足于此。
+
+去中心化并不自动意味着分配公平。算力、能源、资本、技术与进入时间，依然影响一个人获得新发行货币的机会。后来者可以通过交换得到比特币，但这与参与它的原始发行并不是一回事。
+
+我们想尝试另一种制度：**让后来者持续拥有参与新货币发行的机会，并尽可能缩小人与人之间的发行机会差异。**
+
+我们没有证明哪一种分配方式绝对公平，也不认为先来者承担的风险毫无价值。我们只认为，货币制度的设计空间不应该在比特币诞生之后就被宣告穷尽。
+
+## 二、自由是原则，平等是目标
+
+我们同时追求自由与平等，但不会假装它们总能轻易兼得。
+
+自由，意味着人们可以自主选择是否加入、持有、交易、退出，或者创立另一套竞争规则；无需请求创始人的恩准。
+
+平等，意味着我们希望新货币的发行机会尽可能不取决于一个人拥有多少资本、出生在什么地方、何时来到这个世界。
+
+**我们不愿为了制造表面上的平等，创造一个能够任意审查、排除或控制参与者的新权力中心。**
+
+但我们也不会因为形式上「规则对所有地址一样」，就宣称现实中所有人已经平等。
+
+当自由与平等发生冲突，我们优先保护自愿参与、可退出和可竞争的空间，并公开承认尚未解决的不平等。我们选择继续实验，而不是把妥协说成胜利。
+
+## 三、稀缺不应该是货币的唯一理想
+
+比特币选择总量上限和定期减半。我们希望研究另一条道路：**持续发行，而不是预设终止发行。**
+
+如果有效参与地址数不变，每个地址按固定速率持续取得新币，那么新增数量可以保持恒定，而新增数量占既有供应的比例会随时间自然下降。
+
+如果有效参与地址数增加，总发行速度也可以随之增加。这样的供给响应，或许能缓冲采用增长带来的部分价格冲击；也可能因为投机、领取和抛售行为造成新的波动。
+
+我们不知道答案。持续发行不保证价格稳定，更不保证升值。采用人数增长也不等于真实人口、消费或生产同比增长。
+
+**让供给规则透明，让价格交给市场，让假说接受检验。**
+
+我们不准备仅仅为了让通胀率看起来更低，就仓促改变已经选定的发行规则。
+
+## 四、货币的价值可以来自货币本身
+
+一种数字资产不一定需要工业用途，才能有人愿意持有它。
+
+人们可能因为它具有可验证、可转让、可储存以及未来被他人接受的可能性，而赋予它货币性需求。比特币的历程使我们愿意认真对待这种可能。
+
+但可能性不是价值保证。
+
+有人买入，是因为预期上涨；有人参与发行，是因为认为产出可能超过其 ETH 的机会成本；还有人也许只是希望拥有一种不同规则的货币。三种动机都可能存在，却没有任何一种能够保证下一位使用者到来。
+
+DayCoin 要竞争的不是一句「必涨」口号，而是规则本身是否值得被长期自愿采用。
+
+## 五、发行公治，销毁私有
+
+新货币如何发行，应由事先公开、可验证的规则决定，而不是由创始人根据价格涨跌临时裁量。
+
+持有人则应有权处置自己合法拥有的代币，包括自愿销毁——只要具体版本的合约支持这种行为。
+
+因此，我们提出：
+
+**发行公治，销毁私有。**
+
+创始人或任何参与者可以拿出自己的资金，自愿购买并销毁代币。这不是协议对价格的担保，不是强制回购，也不赋予出资者修改发行制度的特权。
+
+销毁会减少代币供应，却不能保证其市场价格提高；获益也未必平等地流向所有人。我们不会将自愿销毁包装成稳赚机制。
+
+## 六、第一步并不等于理想已经实现
+
+我们最初想要的是：**每个人，每天，一份。**
+
+但是，一个自然人可以控制无数个区块链地址。在缺乏可信且不滥权的唯一性证明时，「一个地址一份」绝不是「一个人一份」。
+
+已部署的 UBIC1 历史实验选择以 ETH 质押建立领取资格。它允许符合条件的地址按规则获得代币，也让拥有更多资本的人有机会管理更多地址、获得更多份额。
+
+**它不是全民基本收入，也没有实现财富平等。**
+
+DC1 已以独立合约部署，不会自动改变旧 UBIC1 合约。主网部署地址和规则已在 [README](README.md) 公开；不能把理念宣言当作链上合约承诺。
+
+我们愿意走出第一步，也愿意坦率地记录它距离目标有多远。
+
+## 七、创始人不应该拥有永久的权力
+
+我们不希望制度的可信度依赖于创始人永远善良。
+
+我们的方向是公开源码、固定核心规则、拒绝任意升级和管理员特权；让任何人都可以审查、质疑、选择退出，或建立另一套制度。
+
+已部署的不可升级合约不会因为开发者改变名字或推出后续版本就自动失效。未来的 DC2、DC3，甚至完全不同名称的竞争版本，都不能只凭编号更大或出自同一作者，就获得天然正统性。
+
+新的实验应当以自己的设计、证据和自愿采用赢得信任。迁移不应该被强迫，价值也不会自动继承。
+
+**如果有一天创始人离开，希望留下的是仍可独立运行的规则，而不是等待指示的追随者。**
+
+## 八、我们不保证成功
+
+DayCoin 可能没有人使用。
+
+它可能无法产生持续的货币性需求，也可能因为资本优势、身份难题、合约缺陷、交易成本或市场投机而失败。它的代币可能没有流动性，价格也可能归零。
+
+公开源码不是安全审计；合约不可升级也意味着缺陷可能难以修复。ETH 质押不是无风险收益，代币不代表对质押本金的赎回权。
+
+我们愿意公开假设、数学模型、实现细节与失败记录，让后来者能够检验，甚至推翻我们今天的判断。
+
+理想主义不意味着拒绝证据。恰恰相反，**如果一种制度真的有价值，它应该经得起反驳。**
+
+## 九、我们的邀请
+
+我们不要求任何人相信 DayCoin，也不要求任何人购买代币。
+
+我们欢迎批评者指出代码漏洞、经济模型错误、分配不公与无法自洽的价值主张。我们也欢迎任何人借鉴思路，做出更好的版本，而不必请求我们的许可。
+
+因为我们想回答的不是「创始人能不能成功发行一种币」。
+
+而是：
+
+**一个没有权力的普通人，能否不先征服社会，只靠公开规则、自由参与和长期坚持，创造出一种使分配逐渐更公平的制度？**
+
+比特币让我们相信，另一种货币制度可以被创造。
+
+我们想继续尝试。
+
+**自由地参与，向公平前行。**
+
+---
+
+*DayCoin — One Coin One Day*
+
+*代码公开。规则可验证。参与自愿。未来未定。*
+
+*本文件是持续讨论的理念草稿。它不构成投资邀约、收益承诺、白皮书或对任何特定合约的担保。*

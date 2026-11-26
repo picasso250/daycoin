@@ -19,3 +19,6 @@ const archive = (await readFile(new URL('./dist/index.html', import.meta.url), '
   .replaceAll('class="footer-brand" href="/"', 'class="footer-brand" href="/dc1/"');
 await mkdir(new URL('./dist/dc1/', import.meta.url), { recursive: true });
 await writeFile(new URL('./dist/dc1/index.html', import.meta.url), archive);
+
+// Generate public AI-readable documents from the canonical public sources.
+await import('./build-ai-docs.mjs');
